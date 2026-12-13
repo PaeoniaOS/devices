@@ -13,6 +13,10 @@
       "supported": true,
       "styles": ["natural", "vivid", "mono_natural", "mono_high_contrast", "identity_bypass"]
     },
-    "anco_container": true
+    "android_container": true,
+    "dual_slot_flasher": true,
+    "npu_oss_adapter": true,
+    "wifi_hal_mt6639": true,
+    "euicc_lpa": true
   }
 }
