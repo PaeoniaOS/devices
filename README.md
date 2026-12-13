@@ -2,17 +2,22 @@
 
 # UniOHOS/devices
 
+[![CI](https://github.com/UniOHOS/devices/actions/workflows/ci.yml/badge.svg)](https://github.com/UniOHOS/devices/actions/workflows/ci.yml) [![Latest Release](https://img.shields.io/github/v/release/UniOHOS/devices?include_prereleases&label=Release)](https://github.com/UniOHOS/devices/releases) [![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-2563eb)](LICENSE) [![Docs Portal](https://img.shields.io/badge/Docs-UniOHOS_Portal-0A59F7)](https://uniohos.github.io/docs/devices/)
+
 **Supported Device Registry & Declarative Manifest Index (`devices/<vendor>/<codename>/`)**
 
+> **Official Documentation**: [Supported Devices Matrix — UniOHOS Docs Portal](https://uniohos.github.io/docs/devices/)  
 > **Early Development & Compliance**: UniOHOS is under active development and interfaces may change. Public repositories contain source code, recipes, and documentation only (no proprietary firmware or prebuilt commercial images); see [`LEGAL.md`](https://github.com/UniOHOS/.github/blob/main/LEGAL.md) for full compliance and non-affiliation terms.
 
 ---
 
-## Registered Devices
+## 1. Registered Devices
 
 | Vendor | Codename | Model | Form Factor | SoC | Stage | Hardware Matrix | Repositories | Manifest |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Xiaomi** | `dijun` | **Xiaomi 15S Pro** | `phone` | `xiaomi-xring-o1` | **Stage 3 (Hardware Adaptation)** | [Hardware Matrix](https://github.com/UniOHOS-Devices/xiaomi-xring-o1-bsp/blob/main/profiles/xiaomi/dijun/HARDWARE.md) | [`xiaomi-xring-o1-bsp`](https://github.com/UniOHOS-Devices/xiaomi-xring-o1-bsp)<br>[`xiaomi-xring-o1-kernel`](https://github.com/UniOHOS-Devices/xiaomi-xring-o1-kernel) | [`devices/xiaomi/dijun/`](devices/xiaomi/dijun/) |
+| **Xiaomi** | `dijun` | **Xiaomi 15S Pro** | `phone` | `xiaomi-xring-o1` | **Stage 3 (Hardware Adaptation; Day-0 `SELinux Enforcing=1` Verified)** | [Hardware Matrix](https://github.com/UniOHOS-Devices/xiaomi-xring-o1-bsp/blob/main/profiles/xiaomi/dijun/HARDWARE.md)<br>[Device Docs](https://uniohos.github.io/docs/devices/xiaomi-dijun) | [`xiaomi-xring-o1-bsp`](https://github.com/UniOHOS-Devices/xiaomi-xring-o1-bsp)<br>[`xiaomi-xring-o1-kernel`](https://github.com/UniOHOS-Devices/xiaomi-xring-o1-kernel) | [`devices/xiaomi/dijun/`](devices/xiaomi/dijun/) |
+
+> **Verification Status Note**: `dijun` (`Xiaomi 15S Pro`, `XRING O1`) has verified **Day-0 `SELinux Enforcing=1`** on real hardware (`neverallow == 0`, zero actionable runtime AVC denials). See [Xiaomi 15S Pro Device Docs](https://uniohos.github.io/docs/devices/xiaomi-dijun).
 
 ### Active Bring-up (Registration Pending)
 
@@ -20,7 +25,7 @@
 
 ---
 
-## Directory Hierarchy Standard
+## 2. Directory Hierarchy Standard
 
 Every registered device receives a two-level directory **`devices/<vendor>/<codename>/`** containing:
 - `device.yaml` — Declarative device manifest validated against [`UniOHOS/builder/schemas/device.schema.json`](https://github.com/UniOHOS/builder/blob/main/schemas/device.schema.json), including `soc.bsp_repo`, `soc.kernel_repo`, `soc.bsp_profile`, optional `soc.device_overlay_repo`, `kernel.dtbo_target`, and `compatibility` minimum versions.
@@ -32,14 +37,26 @@ Every registered device receives a two-level directory **`devices/<vendor>/<code
 
 Multiple devices sharing the same SoC **each get their own directory** here (`devices/<vendor>/<codename>/`) while pointing to the shared `UniOHOS-Devices/<vendor>-<soc>-bsp` (via distinct `bsp_profile` or optional `device_overlay_repo`) and `UniOHOS-Devices/<vendor>-<soc>-kernel` (via distinct `dtbo_target`).
 
-## Local Validation
+---
+
+## 3. Quick Start (Local Registry Validation)
 
 ```bash
 python3 scripts/validate_registry.py
 python3 scripts/check_hygiene.py
 ```
 
-## License & Compliance
+---
+
+## 4. Upstream & Downstream Ecosystem
+
+- **Official Documentation Portal**: [Supported Devices Portal](https://uniohos.github.io/docs/devices/) and [Xiaomi 15S Pro (`dijun`)](https://uniohos.github.io/docs/devices/xiaomi-dijun)
+- **Recipe Schema & Porting Guidelines**: [`UniOHOS/builder`](https://github.com/UniOHOS/builder) and [`DEVICE-GUIDELINES.md`](https://github.com/UniOHOS/.github/blob/main/DEVICE-GUIDELINES.md)
+- **Silicon Porting Repositories**: [`UniOHOS-Devices/.github`](https://github.com/UniOHOS-Devices/.github), [`UniOHOS-Devices/xiaomi-xring-o1-bsp`](https://github.com/UniOHOS-Devices/xiaomi-xring-o1-bsp), and [`UniOHOS-Devices/xiaomi-xring-o1-kernel`](https://github.com/UniOHOS-Devices/xiaomi-xring-o1-kernel)
+
+---
+
+## 5. License & Compliance
 
 - Licensed under the [Apache License, Version 2.0](LICENSE).
 - **Compliance & Contributing**: Source and configuration only (zero proprietary binaries); commits require DCO 1.1 sign-off (`git commit -s`). See [`LEGAL.md`](https://github.com/UniOHOS/.github/blob/main/LEGAL.md) and [`CONTRIBUTING.md`](https://github.com/UniOHOS/.github/blob/main/CONTRIBUTING.md).
