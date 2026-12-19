@@ -1,4 +1,4 @@
-name: UniOHOS/devices Registry Schema & Hygiene Gate
+name: PaeoniaOS/devices Registry Schema & Hygiene Gate
 
 on:
   push:
@@ -11,7 +11,7 @@ permissions:
 
 jobs:
   hygiene:
-    uses: UniOHOS/.github/.github/workflows/reusable-hygiene-gate.yml@main
+    uses: PaeoniaOS/.github/.github/workflows/reusable-hygiene-gate.yml@main
 
   validate:
     runs-on: ubuntu-latest

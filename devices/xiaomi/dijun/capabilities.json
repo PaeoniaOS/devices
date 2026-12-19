@@ -8,7 +8,8 @@
     "charge_bypass_80pct": true,
     "ltpo_adaptive_refresh": [1, 10, 24, 30, 60, 90, 120],
     "smart_aod_1hz_pixel_shift": true,
-    "dp_alt_mode_4k60": true,
+    "dp_alt_mode_4k60": false,
+    "dp_alt_mode_4k60_status": "partial on 6.18.67-4k (drm_dp_dpcd_read_link_status regression; fix merged pending retest)",
     "hald8_color_classic_film_lut": {
       "supported": true,
       "styles": ["natural", "vivid", "mono_natural", "mono_high_contrast", "identity_bypass"]
