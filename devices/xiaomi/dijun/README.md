@@ -8,13 +8,13 @@ Device manifest and capability index for **Xiaomi 15S Pro (`dijun`, Xiaomi `XRIN
 
 - **Hardware Adaptation**: [`PaeoniaOS-Devices/xiaomi-xring-o1-bsp`](https://github.com/PaeoniaOS-Devices/xiaomi-xring-o1-bsp) (`profiles/xiaomi/dijun/`)
 - **Hardware & Driver Matrix**: [DeviceTree Hardware & Driver Status](https://github.com/PaeoniaOS-Devices/xiaomi-xring-o1-bsp/blob/main/profiles/xiaomi/dijun/HARDWARE.md)
-- **Kernel & DeviceTree**: [`PaeoniaOS-Devices/xiaomi-xring-o1-kernel`](https://github.com/PaeoniaOS-Devices/xiaomi-xring-o1-kernel) (`main` @ `v0.1.0`)
+- **Kernel & DeviceTree**: [`PaeoniaOS-Devices/xiaomi-xring-o1-kernel`](https://github.com/PaeoniaOS-Devices/xiaomi-xring-o1-kernel) (`main` @ `v0.2.0`)
 
 ## Files in This Directory
 
 - [`device.yaml`](device.yaml): Declarative device manifest validated against `PaeoniaOS/builder/schemas/device.schema.json`.
 - [`capabilities.json`](capabilities.json): Hardware feature flags consumed by the system control center.
-- [`tier0-preload.txt`](tier0-preload.txt): Critical shared libraries eligible for `64KB` alignment during EROFS packing.
+- [`tier0-preload.txt`](tier0-preload.txt): Critical shared libraries kept uncompressed (`>= 64 KiB` hot code) under the unified 16-worker EROFS profile.
 
 ## Local Recipe Validation
 

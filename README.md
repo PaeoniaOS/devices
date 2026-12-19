@@ -30,7 +30,7 @@
 Every registered device receives a two-level directory **`devices/<vendor>/<codename>/`** containing:
 - `device.yaml` — Declarative device manifest validated against [`PaeoniaOS/builder/schemas/device.schema.json`](https://github.com/PaeoniaOS/builder/blob/main/schemas/device.schema.json), including `soc.bsp_repo`, `soc.kernel_repo`, `soc.bsp_profile`, optional `soc.device_overlay_repo`, `kernel.dtbo_target`, and `compatibility` minimum versions.
 - `capabilities.json` — Hardware capability toggles consumed by `PaeoniaOS/core/device-parts/control-center`.
-- `tier0-preload.txt` — Critical library list eligible for `64KB` alignment during EROFS packing.
+- `tier0-preload.txt` — Hot shared library list kept uncompressed (`>= 64 KiB` hot code) under the unified 16-worker EROFS profile.
 - `README.md` & `README.zh-CN.md` — Bilingual device summary, hardware-matrix link, and local validation commands.
 
 ### Adding a Sibling Device on an Existing SoC
@@ -48,7 +48,7 @@ python3 scripts/check_hygiene.py
 
 ---
 
-## 4. Upstream & Downstream Ecosystem
+## 4. Related Repositories
 
 - **Official Documentation Portal**: [Supported Devices Portal](https://paeoniaos.github.io/docs/devices/) and [Xiaomi 15S Pro (`dijun`)](https://paeoniaos.github.io/docs/devices/xiaomi-dijun)
 - **Recipe Schema & Porting Guidelines**: [`PaeoniaOS/builder`](https://github.com/PaeoniaOS/builder) and [`DEVICE-GUIDELINES.md`](https://github.com/PaeoniaOS/.github/blob/main/DEVICE-GUIDELINES.md)
