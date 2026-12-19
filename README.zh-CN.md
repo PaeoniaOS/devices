@@ -2,11 +2,11 @@
 
 # PaeoniaOS/devices
 
-[![CI 状态](https://github.com/PaeoniaOS/devices/actions/workflows/ci.yml/badge.svg)](https://github.com/PaeoniaOS/devices/actions/workflows/ci.yml) [![最新版本](https://img.shields.io/github/v/release/PaeoniaOS/devices?include_prereleases&label=Release)](https://github.com/PaeoniaOS/devices/releases) [![开源许可证: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-23644C)](LICENSE) [![官方文档站](https://img.shields.io/badge/Docs-PaeoniaOS_Portal-D62846)](https://paeoniaos.github.io/docs/zh/devices/)
+[![CI 状态](https://github.com/PaeoniaOS/devices/actions/workflows/ci.yml/badge.svg)](https://github.com/PaeoniaOS/devices/actions/workflows/ci.yml) [![最新版本](https://img.shields.io/github/v/release/PaeoniaOS/devices?include_prereleases&label=%E7%89%88%E6%9C%AC)](https://github.com/PaeoniaOS/devices/releases) [![开源许可证：Apache-2.0](https://img.shields.io/badge/%E8%AE%B8%E5%8F%AF%E8%AF%81-Apache--2.0-23644C)](LICENSE) [![官方文档站](https://img.shields.io/badge/%E6%96%87%E6%A1%A3-PaeoniaOS_%E4%B8%AD%E6%96%87%E9%97%A8%E6%88%B7-D62846)](https://paeoniaos.github.io/docs/zh/devices/)
 
 **PaeoniaOS 设备索引与声明式机型档案仓（按 `devices/<厂商>/<代号>/` 二级目录管理）**
 
-> **官方文档专题**：[支持设备总览 — PaeoniaOS 文档站](https://paeoniaos.github.io/docs/zh/devices/)  
+> **官方文档专题**：[支持设备总览：PaeoniaOS 文档站](https://paeoniaos.github.io/docs/zh/devices/)  
 > **开发阶段与合规说明**：PaeoniaOS 处于早期迭代阶段，接口与目录结构仍可能调整。公开仓库仅存放开源代码、构建配方与文档，不托管任何闭源固件或商业预编译镜像；完整合规与非官方关联说明见 [`LEGAL.zh-CN.md`](https://github.com/PaeoniaOS/.github/blob/main/LEGAL.zh-CN.md)。
 
 ---
@@ -30,7 +30,7 @@
 每台已登记设备都在 **`devices/<厂商>/<代号>/`** 下拥有独立目录，包含 5 份纯文本文件：
 - `device.yaml`：声明式机型总表（依据 [`PaeoniaOS/builder/schemas/device.schema.json`](https://github.com/PaeoniaOS/builder/blob/main/schemas/device.schema.json) 校验），指向对应 `bsp_repo`、`kernel_repo`、`bsp_profile`（或可选外部 `device_overlay_repo`）、`dtbo_target` 以及所兼容的 `PaeoniaOS/core` 与 `PaeoniaOS/builder` 最低版本号。
 - `capabilities.json`：硬件能力开关表，供系统控制中心动态读取。
-- `tier0-preload.txt`：EROFS 打包时可按 `64KB` 边界对齐的高频核心库清单。
+- `tier0-preload.txt`：统一 16 核单档 EROFS 中建议保留免压的热高频库清单（`>= 64 KiB` 热代码免压）。
 - `README.md` 与 `README.zh-CN.md`：中英双语机型说明、硬件驱动总表入口与本地配方校验命令。
 
 ### 同芯片多机型如何登记
@@ -48,7 +48,7 @@ python3 scripts/check_hygiene.py
 
 ---
 
-## 4. 上下游协同与关联仓库
+## 4. 相关仓库
 
 - **官方文档站点**：[支持设备总览](https://paeoniaos.github.io/docs/zh/devices/) 与 [Xiaomi 15S Pro（`dijun`）专题](https://paeoniaos.github.io/docs/zh/devices/xiaomi-dijun)
 - **Schema 校验器与准入规范**：[`PaeoniaOS/builder`](https://github.com/PaeoniaOS/builder) 与 [`DEVICE-GUIDELINES.zh-CN.md`](https://github.com/PaeoniaOS/.github/blob/main/DEVICE-GUIDELINES.zh-CN.md)
