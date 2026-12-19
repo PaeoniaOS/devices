@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 # SPDX-License-Identifier: Apache-2.0
-"""Zero-dependency registry validator for UniOHOS/devices (devices/<vendor>/<codename>/)."""
+"""Zero-dependency registry validator for PaeoniaOS/devices (devices/<vendor>/<codename>/)."""
 
 from __future__ import annotations
 
@@ -103,10 +103,10 @@ def validate_all(root: Path) -> int:
                 if rec.get("selinux", {}).get("zero_neverallow") is not True:
                     errors.append(f"{rel}: selinux.zero_neverallow must be true")
                 soc = rec.get("soc", {})
-                if not str(soc.get("bsp_repo", "")).startswith("UniOHOS-Devices/"):
-                    errors.append(f"{rel}: soc.bsp_repo must point to UniOHOS-Devices/*")
-                if not str(soc.get("kernel_repo", "")).startswith("UniOHOS-Devices/"):
-                    errors.append(f"{rel}: soc.kernel_repo must point to UniOHOS-Devices/*")
+                if not str(soc.get("bsp_repo", "")).startswith("PaeoniaOS-Devices/"):
+                    errors.append(f"{rel}: soc.bsp_repo must point to PaeoniaOS-Devices/*")
+                if not str(soc.get("kernel_repo", "")).startswith("PaeoniaOS-Devices/"):
+                    errors.append(f"{rel}: soc.kernel_repo must point to PaeoniaOS-Devices/*")
                 compat = rec.get("compatibility", {})
                 if not compat.get("core_min_version") or not compat.get("builder_min_version"):
                     errors.append(f"{rel}: compatibility.core_min_version and builder_min_version required")
@@ -123,7 +123,7 @@ def validate_all(root: Path) -> int:
         for e in errors:
             print(f"FAIL: {e}", file=sys.stderr)
         return 1
-    print(f"UNIOHOS_DEVICES_REGISTRY_PASS devices={checked}")
+    print(f"PAEONIA_DEVICES_REGISTRY_PASS devices={checked}")
     return 0
 
 
