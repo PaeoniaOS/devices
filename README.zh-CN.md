@@ -21,7 +21,7 @@
 
 ### 适配推进中（待提交档案登记）
 
-- **华为擎云 L420x**（`laptop`，`hisilicon-kirin9000c`，**Stage 1 基础可启动**）：已在 [`hisilicon-kirin9000c-bsp`](https://github.com/PaeoniaOS-Devices/hisilicon-kirin9000c-bsp) 与 [`hisilicon-kirin9000c-kernel`](https://github.com/PaeoniaOS-Devices/hisilicon-kirin9000c-kernel) 建立初始仓库结构，正在整理上传首批代码。
+- **华为擎云 L420x**（`laptop`，`hisilicon-charlotte`，**Stage 1 基础可启动**）：已在 [`hisilicon-charlotte-bsp`](https://github.com/PaeoniaOS-Devices/hisilicon-charlotte-bsp) 与 [`hisilicon-charlotte-kernel`](https://github.com/PaeoniaOS-Devices/hisilicon-charlotte-kernel) 建立初始仓库结构，正在整理上传首批代码。
 
 ---
 
