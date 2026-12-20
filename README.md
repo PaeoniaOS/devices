@@ -21,7 +21,7 @@
 
 ### Active Bring-up (Registration Pending)
 
-- **Huawei Qingyun L420x** (`laptop`, `hisilicon-kirin9000c`, **Stage 1: Minimal Boot**): Repository layout bootstrapped in [`hisilicon-kirin9000c-bsp`](https://github.com/PaeoniaOS-Devices/hisilicon-kirin9000c-bsp) and [`hisilicon-kirin9000c-kernel`](https://github.com/PaeoniaOS-Devices/hisilicon-kirin9000c-kernel) while initial sources are being organized.
+- **Huawei Qingyun L420x** (`laptop`, `hisilicon-charlotte`, **Stage 1: Minimal Boot**): Repository layout bootstrapped in [`hisilicon-charlotte-bsp`](https://github.com/PaeoniaOS-Devices/hisilicon-charlotte-bsp) and [`hisilicon-charlotte-kernel`](https://github.com/PaeoniaOS-Devices/hisilicon-charlotte-kernel) while initial sources are being organized.
 
 ---
 
