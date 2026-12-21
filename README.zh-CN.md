@@ -2,11 +2,11 @@
 
 # PaeoniaOS/devices
 
-[![CI 状态](https://github.com/PaeoniaOS/devices/actions/workflows/ci.yml/badge.svg)](https://github.com/PaeoniaOS/devices/actions/workflows/ci.yml) [![最新版本](https://img.shields.io/github/v/release/PaeoniaOS/devices?include_prereleases&label=%E7%89%88%E6%9C%AC)](https://github.com/PaeoniaOS/devices/releases) [![开源许可证：Apache-2.0](https://img.shields.io/badge/%E8%AE%B8%E5%8F%AF%E8%AF%81-Apache--2.0-23644C)](LICENSE) [![官方文档站](https://img.shields.io/badge/%E6%96%87%E6%A1%A3-PaeoniaOS_%E4%B8%AD%E6%96%87%E9%97%A8%E6%88%B7-D62846)](https://paeoniaos.github.io/docs/zh/devices/)
+[![CI 状态](https://github.com/PaeoniaOS/devices/actions/workflows/ci.yml/badge.svg)](https://github.com/PaeoniaOS/devices/actions/workflows/ci.yml) [![最新版本](https://img.shields.io/github/v/release/PaeoniaOS/devices?include_prereleases&label=%E7%89%88%E6%9C%AC)](https://github.com/PaeoniaOS/devices/releases) [![开源许可证：Apache-2.0](https://img.shields.io/badge/%E8%AE%B8%E5%8F%AF%E8%AF%81-Apache--2.0-23644C)](LICENSE) [![官方文档站](https://img.shields.io/badge/%E6%96%87%E6%A1%A3-PaeoniaOS_%E4%B8%AD%E6%96%87%E9%97%A8%E6%88%B7-D62846)](https://paeoniaos.com/zh/devices/)
 
 **面向 HarmonyOS / OpenHarmony 移植的适配设备索引与声明式机型档案仓（按 `devices/<厂商>/<代号>/` 二级目录管理）**
 
-> **官方文档专题**：[支持设备总览：PaeoniaOS 文档站](https://paeoniaos.github.io/docs/zh/devices/)  
+> **官方文档专题**：[支持设备总览：PaeoniaOS 文档站](https://paeoniaos.com/zh/devices/)  
 > **项目定位与合规说明**：**把鸿蒙带到更多设备。** PaeoniaOS **并非独立操作系统**，而是将 HarmonyOS 与 OpenHarmony 移植到非原生硬件的开源项目（提供硬件适配层、内核校验、图形恢复与测试工具）。当前处于早期迭代阶段，公开仓库不托管闭源固件或商业预编译镜像；完整合规与非官方关联说明见 [`LEGAL.zh-CN.md`](https://github.com/PaeoniaOS/.github/blob/main/LEGAL.zh-CN.md)。
 
 ---
@@ -15,9 +15,9 @@
 
 | 生产厂商 | 设备代号 | 机型名称 | 形态 | 芯片平台 | 工程状态 | 硬件驱动状态 | 相关仓库 | 机型档案 |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| **小米** | `dijun` | **Xiaomi 15S Pro** | `phone` | `xiaomi-xring-o1` | **Stage 3（硬件适配中；已实机验证 Day-0 `SELinux Enforcing=1`）** | [按设备树查看](https://github.com/PaeoniaOS-Devices/xiaomi-xring-o1-bsp/blob/main/profiles/xiaomi/dijun/HARDWARE.zh-CN.md)<br>[官网机型专题](https://paeoniaos.github.io/docs/zh/devices/xiaomi-dijun) | [`xiaomi-xring-o1-bsp`](https://github.com/PaeoniaOS-Devices/xiaomi-xring-o1-bsp)<br>[`xiaomi-xring-o1-kernel`](https://github.com/PaeoniaOS-Devices/xiaomi-xring-o1-kernel) | [`devices/xiaomi/dijun/`](devices/xiaomi/dijun/) |
+| **小米** | `dijun` | **Xiaomi 15S Pro** | `phone` | `xiaomi-xring-o1` | **Stage 3（硬件适配中；已实机验证 Day-0 `SELinux Enforcing=1`）** | [按设备树查看](https://github.com/PaeoniaOS-Devices/xiaomi-xring-o1-bsp/blob/main/profiles/xiaomi/dijun/HARDWARE.zh-CN.md)<br>[官网机型专题](https://paeoniaos.com/zh/devices/xiaomi-dijun) | [`xiaomi-xring-o1-bsp`](https://github.com/PaeoniaOS-Devices/xiaomi-xring-o1-bsp)<br>[`xiaomi-xring-o1-kernel`](https://github.com/PaeoniaOS-Devices/xiaomi-xring-o1-kernel) | [`devices/xiaomi/dijun/`](devices/xiaomi/dijun/) |
 
-> **实机安全验证口径**：`dijun`（`Xiaomi 15S Pro`，玄戒 `XRING O1`）已完成真机 **Day-0 `SELinux Enforcing=1`** 启动与策略校验（`neverallow == 0`，关键开机服务零可触发 AVC 拒绝）。详见 [Xiaomi 15S Pro 专题文档](https://paeoniaos.github.io/docs/zh/devices/xiaomi-dijun)。
+> **实机安全验证口径**：`dijun`（`Xiaomi 15S Pro`，玄戒 `XRING O1`）已完成真机 **Day-0 `SELinux Enforcing=1`** 启动与策略校验（`neverallow == 0`，关键开机服务零可触发 AVC 拒绝）。详见 [Xiaomi 15S Pro 专题文档](https://paeoniaos.com/zh/devices/xiaomi-dijun)。
 
 ### 适配推进中（待提交档案登记）
 
@@ -49,7 +49,7 @@ python3 scripts/validate_registry.py
 
 ## 4. 相关仓库
 
-- **官方文档站点**：[支持设备总览](https://paeoniaos.github.io/docs/zh/devices/) 与 [Xiaomi 15S Pro（`dijun`）专题](https://paeoniaos.github.io/docs/zh/devices/xiaomi-dijun)
+- **官方文档站点**：[支持设备总览](https://paeoniaos.com/zh/devices/) 与 [Xiaomi 15S Pro（`dijun`）专题](https://paeoniaos.com/zh/devices/xiaomi-dijun)
 - **Schema 校验器与准入规范**：[`PaeoniaOS/builder`](https://github.com/PaeoniaOS/builder) 与 [`DEVICE-GUIDELINES.zh-CN.md`](https://github.com/PaeoniaOS/.github/blob/main/DEVICE-GUIDELINES.zh-CN.md)
 - **芯片适配仓库**：[`PaeoniaOS-Devices/.github`](https://github.com/PaeoniaOS-Devices/.github)、[`PaeoniaOS-Devices/xiaomi-xring-o1-bsp`](https://github.com/PaeoniaOS-Devices/xiaomi-xring-o1-bsp) 与 [`PaeoniaOS-Devices/xiaomi-xring-o1-kernel`](https://github.com/PaeoniaOS-Devices/xiaomi-xring-o1-kernel)
 
