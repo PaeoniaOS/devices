@@ -2,11 +2,11 @@
 
 # PaeoniaOS/devices
 
-[![CI](https://github.com/PaeoniaOS/devices/actions/workflows/ci.yml/badge.svg)](https://github.com/PaeoniaOS/devices/actions/workflows/ci.yml) [![Latest Release](https://img.shields.io/github/v/release/PaeoniaOS/devices?include_prereleases&label=Release)](https://github.com/PaeoniaOS/devices/releases) [![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-23644C)](LICENSE) [![Docs Portal](https://img.shields.io/badge/Docs-PaeoniaOS_Portal-D62846)](https://paeoniaos.github.io/docs/devices/)
+[![CI](https://github.com/PaeoniaOS/devices/actions/workflows/ci.yml/badge.svg)](https://github.com/PaeoniaOS/devices/actions/workflows/ci.yml) [![Latest Release](https://img.shields.io/github/v/release/PaeoniaOS/devices?include_prereleases&label=Release)](https://github.com/PaeoniaOS/devices/releases) [![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-23644C)](LICENSE) [![Docs Portal](https://img.shields.io/badge/Docs-PaeoniaOS_Portal-D62846)](https://paeoniaos.com/devices/)
 
 **Supported Device Registry & Declarative Manifest Index for HarmonyOS & OpenHarmony Porting (`devices/<vendor>/<codename>/`)**
 
-> **Official Documentation**: [Supported Devices Matrix — PaeoniaOS Docs Portal](https://paeoniaos.github.io/docs/devices/)  
+> **Official Documentation**: [Supported Devices Matrix — PaeoniaOS Docs Portal](https://paeoniaos.com/devices/)  
 > **Project Scope & Compliance**: **Bringing HarmonyOS to more devices.** PaeoniaOS is **not a standalone operating system**; it is an open-source project porting HarmonyOS & OpenHarmony to non-native hardware (BSP, verification, recovery, and tooling). Currently under active development with zero proprietary firmware or prebuilt commercial images hosted; see [`LEGAL.md`](https://github.com/PaeoniaOS/.github/blob/main/LEGAL.md).
 
 ---
@@ -15,9 +15,9 @@
 
 | Vendor | Codename | Model | Form Factor | SoC | Stage | Hardware Matrix | Repositories | Manifest |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Xiaomi** | `dijun` | **Xiaomi 15S Pro** | `phone` | `xiaomi-xring-o1` | **Stage 3 (Hardware Adaptation; Day-0 `SELinux Enforcing=1` Verified)** | [Hardware Matrix](https://github.com/PaeoniaOS-Devices/xiaomi-xring-o1-bsp/blob/main/profiles/xiaomi/dijun/HARDWARE.md)<br>[Device Docs](https://paeoniaos.github.io/docs/devices/xiaomi-dijun) | [`xiaomi-xring-o1-bsp`](https://github.com/PaeoniaOS-Devices/xiaomi-xring-o1-bsp)<br>[`xiaomi-xring-o1-kernel`](https://github.com/PaeoniaOS-Devices/xiaomi-xring-o1-kernel) | [`devices/xiaomi/dijun/`](devices/xiaomi/dijun/) |
+| **Xiaomi** | `dijun` | **Xiaomi 15S Pro** | `phone` | `xiaomi-xring-o1` | **Stage 3 (Hardware Adaptation; Day-0 `SELinux Enforcing=1` Verified)** | [Hardware Matrix](https://github.com/PaeoniaOS-Devices/xiaomi-xring-o1-bsp/blob/main/profiles/xiaomi/dijun/HARDWARE.md)<br>[Device Docs](https://paeoniaos.com/devices/xiaomi-dijun) | [`xiaomi-xring-o1-bsp`](https://github.com/PaeoniaOS-Devices/xiaomi-xring-o1-bsp)<br>[`xiaomi-xring-o1-kernel`](https://github.com/PaeoniaOS-Devices/xiaomi-xring-o1-kernel) | [`devices/xiaomi/dijun/`](devices/xiaomi/dijun/) |
 
-> **Verification Status Note**: `dijun` (`Xiaomi 15S Pro`, `XRING O1`) has verified **Day-0 `SELinux Enforcing=1`** on real hardware (`neverallow == 0`, zero actionable runtime AVC denials). See [Xiaomi 15S Pro Device Docs](https://paeoniaos.github.io/docs/devices/xiaomi-dijun).
+> **Verification Status Note**: `dijun` (`Xiaomi 15S Pro`, `XRING O1`) has verified **Day-0 `SELinux Enforcing=1`** on real hardware (`neverallow == 0`, zero actionable runtime AVC denials). See [Xiaomi 15S Pro Device Docs](https://paeoniaos.com/devices/xiaomi-dijun).
 
 ### Active Bring-up (Registration Pending)
 
@@ -49,7 +49,7 @@ python3 scripts/validate_registry.py
 
 ## 4. Related Repositories
 
-- **Official Documentation Portal**: [Supported Devices Portal](https://paeoniaos.github.io/docs/devices/) and [Xiaomi 15S Pro (`dijun`)](https://paeoniaos.github.io/docs/devices/xiaomi-dijun)
+- **Official Documentation Portal**: [Supported Devices Portal](https://paeoniaos.com/devices/) and [Xiaomi 15S Pro (`dijun`)](https://paeoniaos.com/devices/xiaomi-dijun)
 - **Recipe Schema & Porting Guidelines**: [`PaeoniaOS/builder`](https://github.com/PaeoniaOS/builder) and [`DEVICE-GUIDELINES.md`](https://github.com/PaeoniaOS/.github/blob/main/DEVICE-GUIDELINES.md)
 - **Silicon Porting Repositories**: [`PaeoniaOS-Devices/.github`](https://github.com/PaeoniaOS-Devices/.github), [`PaeoniaOS-Devices/xiaomi-xring-o1-bsp`](https://github.com/PaeoniaOS-Devices/xiaomi-xring-o1-bsp), and [`PaeoniaOS-Devices/xiaomi-xring-o1-kernel`](https://github.com/PaeoniaOS-Devices/xiaomi-xring-o1-kernel)
 
