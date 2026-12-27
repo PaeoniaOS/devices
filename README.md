@@ -21,7 +21,7 @@
 
 ### Active Bring-up (Registration Pending)
 
-- **Huawei Qingyun L420x** (`laptop`, `hisilicon-charlotte`, **Stage 1: Minimal Boot**): Repository layout bootstrapped in [`hisilicon-charlotte-bsp`](https://github.com/PaeoniaOS-Devices/hisilicon-charlotte-bsp) and [`hisilicon-charlotte-kernel`](https://github.com/PaeoniaOS-Devices/hisilicon-charlotte-kernel) while initial sources are being organized.
+- **Huawei Qingyun L420x** (`laptop`, `hisilicon-charlotte`, **Stage 1: Minimal Boot**): Stage 1 sources are published in [`hisilicon-charlotte-bsp`](https://github.com/PaeoniaOS-Devices/hisilicon-charlotte-bsp) and [`hisilicon-charlotte-kernel`](https://github.com/PaeoniaOS-Devices/hisilicon-charlotte-kernel) (stock unmodified UOS `5.10.97-arm64-desktop-full` kernel + empty patch series + optional `ion_compat.c`; `drm-query`/DRM splash/CPU software desktop render live frames; Ethernet SSH/SCP primary; `/dev/sdd7` data partition; native OpenHarmony desktop blocked at `SA10` visibility; `GPU/HVGR: Not started`; GPL-3.0-derived HDI VDI excluded by license boundary). Board manifest registration under `devices/huawei/qingyun-l420x/` is pending.
 
 ---
 
