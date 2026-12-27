@@ -21,7 +21,7 @@
 
 ### 适配推进中（待提交档案登记）
 
-- **华为擎云 L420x**（`laptop`，`hisilicon-charlotte`，**Stage 1 基础可启动**）：已在 [`hisilicon-charlotte-bsp`](https://github.com/PaeoniaOS-Devices/hisilicon-charlotte-bsp) 与 [`hisilicon-charlotte-kernel`](https://github.com/PaeoniaOS-Devices/hisilicon-charlotte-kernel) 建立初始仓库结构，正在整理上传首批代码。
+- **华为擎云 L420x**（`laptop`，`hisilicon-charlotte`，**Stage 1 基础可启动**）：Stage 1 源码已发布于 [`hisilicon-charlotte-bsp`](https://github.com/PaeoniaOS-Devices/hisilicon-charlotte-bsp) 与 [`hisilicon-charlotte-kernel`](https://github.com/PaeoniaOS-Devices/hisilicon-charlotte-kernel)（原厂 UOS `5.10.97-arm64-desktop-full` 未改内核 + 空补丁序列 + 可选 `ion_compat.c`；`drm-query`/DRM splash/CPU 软件桌面已出实时帧；网口 SSH/SCP 为主、数据盘复用 `/dev/sdd7`；原生 OpenHarmony 桌面阻塞于 `SA10` 可见性；`GPU/HVGR` 未开始；GPL-3.0 衍生 HDI VDI 已按许可隔离排除）。待清单就绪后通过 PR 登记 `devices/huawei/qingyun-l420x/`。
 
 ---
 
