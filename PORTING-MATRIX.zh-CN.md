@@ -1,12 +1,12 @@
 [English](PORTING-MATRIX.md) | **简体中文**
 
-# PaeoniaOS 全员在研设备花名册（7 大芯片组 / 10 台确认在研机型）
+# PaeoniaOS 全员在研设备花名册（9 大芯片组 / 12 台确认在研机型）
 
 > **项目定位与合规红线**：**把鸿蒙带到更多设备。** PaeoniaOS 是将 HarmonyOS 与 OpenHarmony 移植到非原生硬件的开源社区（并非独立操作系统）。每台确认在研机型均配备 **2+2 标准四件套仓库**（`<芯片厂商>-<芯片>-{bsp,kernel}` + `<品牌>-<代号>-{overlay,firmware}`）。全部 `*-firmware` 仓库**永久保持私有**且永不翻公；`PaeoniaOS-Devices` 内全部私仓均向 `@PaeoniaOS-Devices/team-all-porters` 开放只读 `triage` 互看，私有源码仓毕业转公前须经零二进制干净历史脱敏导出。详见 [`TEAM-GOVERNANCE.zh-CN.md`](https://github.com/PaeoniaOS-Devices/.github/blob/main/TEAM-GOVERNANCE.zh-CN.md) 与 [`LEGAL.zh-CN.md`](https://github.com/PaeoniaOS/.github/blob/main/LEGAL.zh-CN.md)。
 
 ---
 
-## 1. 确认在研机型总表（7 大芯片组 / 10 台设备）
+## 1. 确认在研机型总表（9 大芯片组 / 12 台设备）
 
 | 序号 | 芯片平台（`SoC`） | 机型名称（代号） | 形态 | 当前阶段 | 负责团队与维护者 | 2+2 四件套仓库链接（`PaeoniaOS-Devices`） |
 | :---: | :--- | :--- | :---: | :--- | :--- | :--- |
@@ -20,6 +20,8 @@
 | 8 | **高通骁龙 `SM8250`**（骁龙 865） | **华为 MatePad 11**（`dby-w09`） | `tablet` | **私有孵化**（适配推进中） | `team-qualcomm-sm8250`<br>（`@UBC2008`） | BSP：[`qualcomm-sm8250-bsp`](https://github.com/PaeoniaOS-Devices/qualcomm-sm8250-bsp)（私有孵化）<br>Kernel：[`qualcomm-sm8250-kernel`](https://github.com/PaeoniaOS-Devices/qualcomm-sm8250-kernel)（私有孵化）<br>Overlay：[`huawei-dby-w09-overlay`](https://github.com/PaeoniaOS-Devices/huawei-dby-w09-overlay)（私有孵化）<br>Firmware：[`huawei-dby-w09-firmware`](https://github.com/PaeoniaOS-Devices/huawei-dby-w09-firmware)（永久私有） |
 | 9 | **高通骁龙 `SM8250-AC`**（骁龙 870） | **小米平板 5 Pro**（`elish`） | `tablet` | **私有孵化**（适配推进中） | `team-qualcomm-sm8250`<br>（`@Lw5959`） | BSP：[`qualcomm-sm8250-bsp`](https://github.com/PaeoniaOS-Devices/qualcomm-sm8250-bsp)（私有孵化）<br>Kernel：[`qualcomm-sm8250-kernel`](https://github.com/PaeoniaOS-Devices/qualcomm-sm8250-kernel)（私有孵化）<br>Overlay：[`xiaomi-elish-overlay`](https://github.com/PaeoniaOS-Devices/xiaomi-elish-overlay)（私有孵化）<br>Firmware：[`xiaomi-elish-firmware`](https://github.com/PaeoniaOS-Devices/xiaomi-elish-firmware)（永久私有） |
 | 10 | **联发科天玑 `MT6855`**（天玑 7020） | **摩托罗拉 Moto G54 5G**（`cancunf`） | `phone` | **私有孵化**（适配推进中） | `team-mediatek-mt6855`<br>（`@Cookie222333`） | BSP：[`mediatek-mt6855-bsp`](https://github.com/PaeoniaOS-Devices/mediatek-mt6855-bsp)（私有孵化）<br>Kernel：[`mediatek-mt6855-kernel`](https://github.com/PaeoniaOS-Devices/mediatek-mt6855-kernel)（私有孵化）<br>Overlay：[`motorola-cancunf-overlay`](https://github.com/PaeoniaOS-Devices/motorola-cancunf-overlay)（私有孵化）<br>Firmware：[`motorola-cancunf-firmware`](https://github.com/PaeoniaOS-Devices/motorola-cancunf-firmware)（永久私有） |
+| 11 | **Apple `A9`**（`S8000 / S8003`） | **Apple iPhone 6s / 6s Plus**（`snowcastle`） | `phone` | **私有孵化**（已实机进入 OHOS 7.0 桌面与实验性 PowerVR 硬件加速） | `team-apple-a9`<br>（`@NanoTurtle1145`） | BSP：[`apple-a9-bsp`](https://github.com/PaeoniaOS-Devices/apple-a9-bsp)（私有孵化）<br>Kernel：[`apple-a9-kernel`](https://github.com/PaeoniaOS-Devices/apple-a9-kernel)（私有孵化）<br>Overlay：[`apple-snowcastle-overlay`](https://github.com/PaeoniaOS-Devices/apple-snowcastle-overlay)（私有孵化）<br>Firmware：[`apple-snowcastle-firmware`](https://github.com/PaeoniaOS-Devices/apple-snowcastle-firmware)（永久私有） |
+| 12 | **高通骁龙 `SDM660`**（骁龙 660） | **OPPO R11s**（`r11s`） | `phone` | **私有孵化**（主线 Linux 7.2 + `edk2-msm` UEFI 底座就绪，适配推进中） | `team-qualcomm-sdm660`<br>（`@NanoTurtle1145`） | BSP：[`qualcomm-sdm660-bsp`](https://github.com/PaeoniaOS-Devices/qualcomm-sdm660-bsp)（私有孵化）<br>Kernel：[`qualcomm-sdm660-kernel`](https://github.com/PaeoniaOS-Devices/qualcomm-sdm660-kernel)（私有孵化）<br>Overlay：[`oppo-r11s-overlay`](https://github.com/PaeoniaOS-Devices/oppo-r11s-overlay)（私有孵化）<br>Firmware：[`oppo-r11s-firmware`](https://github.com/PaeoniaOS-Devices/oppo-r11s-firmware)（永久私有） |
 
 > **私有仓库访问说明**：私有孵化仓与永久固件仓仅对 `PaeoniaOS-Devices` 组织成员开放（`@PaeoniaOS-Devices/team-all-porters` 享有全组织私仓只读 `triage` 互看权限）。各外部开发者完全自主决定何时将个人仓业务代码迁入组织并保留原始 Git 署名。
 
@@ -44,8 +46,8 @@
 | 公共复用池仓库 | 可见性与许可 | 覆盖目录与复用内容 | 团队权限 |
 | :--- | :--- | :--- | :--- |
 | [`PaeoniaOS/ohos-kernel-drivers`](https://github.com/PaeoniaOS/ohos-kernel-drivers) | 公开（`GPL-2.0-only`） | 跨芯片 OHOS 通用内核驱动与配置片段：`accesstokenid/`、`ashmem/`、`ion-compat/`、`configs/{5.10,6.6,6.12,6.18}/`。 | `team-core-maintainers`（`maintain`）、`team-device-maintainers`（`triage`） |
-| [`PaeoniaOS/mesa-ohos`](https://github.com/PaeoniaOS/mesa-ohos) | 公开（`MIT`） | 跨芯片 Mesa 3D OpenHarmony WSI 与开源 GPU 配方：`wsi-ohos/`、`turnip/`、`panvk/`、`venus/`、`icd/`、`scripts/`。 | `team-core-maintainers`（`maintain`）、`team-device-maintainers`（`triage`） |
-| [`PaeoniaOS-Devices/qualcomm-common`](https://github.com/PaeoniaOS-Devices/qualcomm-common) | 私有孵化（`Apache-2.0`） | 跨代高通通用用户态共享模块：`qrtr-glink/`、`audio-spf/`、`fastrpc/`、`wcn-connectivity/`。 | `team-qualcomm-sm8250`、`team-qualcomm-sm8550`、`team-qualcomm-sm8850`（`maintain`）；`team-all-porters`（`triage`） |
+| [`PaeoniaOS/mesa-ohos`](https://github.com/PaeoniaOS/mesa-ohos) | 公开（`MIT`） | 跨芯片 Mesa 3D OpenHarmony WSI 与开源 GPU 配方：`wsi-ohos/`、`turnip/`（含 Adreno `Turnip` / `Freedreno` `FD5xx`）、`panvk/`、`venus/`、`icd/`、`scripts/`，以及 Imagination `PowerVR`（`pvr` + Zink）协同方向。 | `team-core-maintainers`（`maintain`）、`team-device-maintainers`（`triage`） |
+| [`PaeoniaOS-Devices/qualcomm-common`](https://github.com/PaeoniaOS-Devices/qualcomm-common) | 私有孵化（`Apache-2.0`） | 跨代高通通用用户态共享模块：`qrtr-glink/`、`audio-spf/`、`fastrpc/`、`wcn-connectivity/`。 | `team-qualcomm-sdm660`、`team-qualcomm-sm8250`、`team-qualcomm-sm8550`、`team-qualcomm-sm8850`（`maintain`）；`team-all-porters`（`triage`） |
 
 ### 跨芯片公共模块认领防撞车流程
 

@@ -1,12 +1,12 @@
 **English** | [简体中文](PORTING-MATRIX.zh-CN.md)
 
-# PaeoniaOS Active Porting Matrix (7 Chipsets / 10 Confirmed Devices)
+# PaeoniaOS Active Porting Matrix (9 Chipsets / 12 Confirmed Devices)
 
 > **Project Scope & Compliance**: **Bringing HarmonyOS to more devices.** PaeoniaOS is an open-source community porting HarmonyOS and OpenHarmony to non-native hardware (not a standalone operating system). Every active device follows the **2+2 repository layout** (`<chip-vendor>-<soc>-{bsp,kernel}` + `<brand>-<codename>-{overlay,firmware}`). All `*-firmware` repositories remain **permanently Private** and are never eligible for public release; private incubation repositories are readable by all members of `@PaeoniaOS-Devices/team-all-porters` (`triage`) and require a zero-binary clean-history export before public graduation. See [`TEAM-GOVERNANCE.md`](https://github.com/PaeoniaOS-Devices/.github/blob/main/TEAM-GOVERNANCE.md) and [`LEGAL.md`](https://github.com/PaeoniaOS/.github/blob/main/LEGAL.md).
 
 ---
 
-## 1. Confirmed Active Devices (7 Chipsets, 10 Devices)
+## 1. Confirmed Active Devices (9 Chipsets, 12 Devices)
 
 | # | Chipset (`SoC`) | Device Model (`Codename`) | Form Factor | Current Stage | Silicon Team & Maintainers | 2+2 Repository Quartet (`PaeoniaOS-Devices`) |
 | :---: | :--- | :--- | :---: | :--- | :--- | :--- |
@@ -20,6 +20,8 @@
 | 8 | **Qualcomm `SM8250`** (Snapdragon 865) | **Huawei MatePad 11** (`dby-w09`) | `tablet` | **Incubating** (Private Bring-up) | `team-qualcomm-sm8250`<br>(`@UBC2008`) | BSP: [`qualcomm-sm8250-bsp`](https://github.com/PaeoniaOS-Devices/qualcomm-sm8250-bsp) *(Private)*<br>Kernel: [`qualcomm-sm8250-kernel`](https://github.com/PaeoniaOS-Devices/qualcomm-sm8250-kernel) *(Private)*<br>Overlay: [`huawei-dby-w09-overlay`](https://github.com/PaeoniaOS-Devices/huawei-dby-w09-overlay) *(Private)*<br>Firmware: [`huawei-dby-w09-firmware`](https://github.com/PaeoniaOS-Devices/huawei-dby-w09-firmware) *(Permanent Private)* |
 | 9 | **Qualcomm `SM8250-AC`** (Snapdragon 870) | **Xiaomi Pad 5 Pro** (`elish`) | `tablet` | **Incubating** (Private Bring-up) | `team-qualcomm-sm8250`<br>(`@Lw5959`) | BSP: [`qualcomm-sm8250-bsp`](https://github.com/PaeoniaOS-Devices/qualcomm-sm8250-bsp) *(Private)*<br>Kernel: [`qualcomm-sm8250-kernel`](https://github.com/PaeoniaOS-Devices/qualcomm-sm8250-kernel) *(Private)*<br>Overlay: [`xiaomi-elish-overlay`](https://github.com/PaeoniaOS-Devices/xiaomi-elish-overlay) *(Private)*<br>Firmware: [`xiaomi-elish-firmware`](https://github.com/PaeoniaOS-Devices/xiaomi-elish-firmware) *(Permanent Private)* |
 | 10 | **MediaTek `MT6855`** (Dimensity 7020) | **Motorola Moto G54 5G** (`cancunf`) | `phone` | **Incubating** (Private Bring-up) | `team-mediatek-mt6855`<br>(`@Cookie222333`) | BSP: [`mediatek-mt6855-bsp`](https://github.com/PaeoniaOS-Devices/mediatek-mt6855-bsp) *(Private)*<br>Kernel: [`mediatek-mt6855-kernel`](https://github.com/PaeoniaOS-Devices/mediatek-mt6855-kernel) *(Private)*<br>Overlay: [`motorola-cancunf-overlay`](https://github.com/PaeoniaOS-Devices/motorola-cancunf-overlay) *(Private)*<br>Firmware: [`motorola-cancunf-firmware`](https://github.com/PaeoniaOS-Devices/motorola-cancunf-firmware) *(Permanent Private)* |
+| 11 | **Apple `A9`** (`S8000 / S8003`) | **Apple iPhone 6s / 6s Plus** (`snowcastle`) | `phone` | **Incubating** (Boots OHOS 7.0 Desktop & Experimental PowerVR Acceleration on Hardware) | `team-apple-a9`<br>(`@NanoTurtle1145`) | BSP: [`apple-a9-bsp`](https://github.com/PaeoniaOS-Devices/apple-a9-bsp) *(Private)*<br>Kernel: [`apple-a9-kernel`](https://github.com/PaeoniaOS-Devices/apple-a9-kernel) *(Private)*<br>Overlay: [`apple-snowcastle-overlay`](https://github.com/PaeoniaOS-Devices/apple-snowcastle-overlay) *(Private)*<br>Firmware: [`apple-snowcastle-firmware`](https://github.com/PaeoniaOS-Devices/apple-snowcastle-firmware) *(Permanent Private)* |
+| 12 | **Qualcomm `SDM660`** (Snapdragon 660) | **OPPO R11s** (`r11s`) | `phone` | **Incubating** (Mainline Linux 7.2 + `edk2-msm` UEFI Base Ready; Porting in Progress) | `team-qualcomm-sdm660`<br>(`@NanoTurtle1145`) | BSP: [`qualcomm-sdm660-bsp`](https://github.com/PaeoniaOS-Devices/qualcomm-sdm660-bsp) *(Private)*<br>Kernel: [`qualcomm-sdm660-kernel`](https://github.com/PaeoniaOS-Devices/qualcomm-sdm660-kernel) *(Private)*<br>Overlay: [`oppo-r11s-overlay`](https://github.com/PaeoniaOS-Devices/oppo-r11s-overlay) *(Private)*<br>Firmware: [`oppo-r11s-firmware`](https://github.com/PaeoniaOS-Devices/oppo-r11s-firmware) *(Permanent Private)* |
 
 > **Note on Private Repository Links**: Private incubation and permanent firmware links are accessible to members of `PaeoniaOS-Devices` (`@PaeoniaOS-Devices/team-all-porters` holds read-only `triage` across all private repositories). External developers retain full autonomy over migrating code from their personal repositories.
 
@@ -44,8 +46,8 @@ To eliminate duplicated effort across silicon teams, shared infrastructure lives
 | Shared Pool | Visibility & License | Scope & Subdirectories | Maintainer Access |
 | :--- | :--- | :--- | :--- |
 | [`PaeoniaOS/ohos-kernel-drivers`](https://github.com/PaeoniaOS/ohos-kernel-drivers) | Public (`GPL-2.0-only`) | Cross-silicon OHOS kernel drivers & Kconfig fragments: `accesstokenid/`, `ashmem/`, `ion-compat/`, `configs/{5.10,6.6,6.12,6.18}/`. | `team-core-maintainers` (`maintain`), `team-device-maintainers` (`triage`) |
-| [`PaeoniaOS/mesa-ohos`](https://github.com/PaeoniaOS/mesa-ohos) | Public (`MIT`) | Cross-silicon Mesa 3D OpenHarmony WSI & GPU recipes: `wsi-ohos/`, `turnip/`, `panvk/`, `venus/`, `icd/`, `scripts/`. | `team-core-maintainers` (`maintain`), `team-device-maintainers` (`triage`) |
-| [`PaeoniaOS-Devices/qualcomm-common`](https://github.com/PaeoniaOS-Devices/qualcomm-common) | Private incubation (`Apache-2.0`) | Cross-generation Qualcomm shared userspace adaptation: `qrtr-glink/`, `audio-spf/`, `fastrpc/`, `wcn-connectivity/`. | `team-qualcomm-sm8250`, `team-qualcomm-sm8550`, `team-qualcomm-sm8850` (`maintain`); `team-all-porters` (`triage`) |
+| [`PaeoniaOS/mesa-ohos`](https://github.com/PaeoniaOS/mesa-ohos) | Public (`MIT`) | Cross-silicon Mesa 3D OpenHarmony WSI & GPU recipes: `wsi-ohos/`, `turnip/` (Adreno Turnip / Freedreno `FD5xx`), `panvk/`, `venus/`, `icd/`, `scripts/`, plus Imagination `PowerVR` (`pvr` + Zink) collaboration track. | `team-core-maintainers` (`maintain`), `team-device-maintainers` (`triage`) |
+| [`PaeoniaOS-Devices/qualcomm-common`](https://github.com/PaeoniaOS-Devices/qualcomm-common) | Private incubation (`Apache-2.0`) | Cross-generation Qualcomm shared userspace adaptation: `qrtr-glink/`, `audio-spf/`, `fastrpc/`, `wcn-connectivity/`. | `team-qualcomm-sdm660`, `team-qualcomm-sm8250`, `team-qualcomm-sm8550`, `team-qualcomm-sm8850` (`maintain`); `team-all-porters` (`triage`) |
 
 ### How to Claim a Shared Module (Avoid Duplicate Effort)
 
