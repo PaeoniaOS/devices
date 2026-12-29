@@ -1,0 +1,84 @@
+# SPDX-License-Identifier: Apache-2.0
+# PaeoniaOS Declarative Device Porting Recipe - Huawei MatePad Air 2024 (Soft Light Edition) (bky-w20n)
+schema_version: "1.0"
+
+device:
+  vendor: "Huawei"
+  model: "Huawei MatePad Air 2024 (Soft Light Edition)"
+  codename: "bky-w20n"
+  model_number: "BKY-W20"
+  form_factor: "tablet"
+  arch: "arm64"
+
+soc:
+  family: "hisilicon-charlotte"
+  cpu_clusters: "4x Cortex-A510 + 3x TaiShan-v120 (2T) + 1x TaiShan-v120 (2T)"
+  bsp_repo: "PaeoniaOS-Devices/hisilicon-charlotte-bsp"
+  bsp_profile: "huawei/bky-w20n"
+  device_overlay_repo: "PaeoniaOS-Devices/huawei-bky-w20n-overlay"
+  kernel_repo: "PaeoniaOS-Devices/hisilicon-charlotte-kernel"
+
+compatibility:
+  core_min_version: "0.2.0"
+  builder_min_version: "0.2.0"
+
+engineering_stage: "stage-3"
+
+bootloader:
+  ab_slots: false
+  cmdline_max_bytes: 511
+
+kernel:
+  version: "6.18.67-lts"
+  fallback_version: "5.10.43"
+  branch: "main"
+  va_bits_618: 39
+  native_overlay_track: "HarmonyOS 7.0 SLG .130 V2.5"
+
+display:
+  driver: "dkmd-dpu-v700"
+  resolution: "2800x1840"
+  max_refresh_hz: 144
+  panel_type: "lcd"
+  aod_enabled: false
+
+gpu:
+  hardware: "Maleoon 910"
+  driver: "hvgr-tv200"
+
+selinux:
+  target_mode: "enforcing"
+  zero_neverallow: true
+  delta_42_status: "offline precompiled (202 allow + 20 allowx)"
+  native_v25_enforcing: true
+
+safety:
+  writable_whitelist:
+    - "boot"
+    - "ramdisk"
+    - "super"
+  seller_locked_partitions:
+    - "modem_secure"
+    - "nvme"
+    - "conn_calidata"
+    - "certification"
+    - "oeminfo"
+    - "secure_storage"
+    - "modemnvm_factory"
+    - "modemnvm_backup"
+    - "modemnvm_img"
+  untouched_bootchain_partitions:
+    - "ptable"
+    - "xloader"
+    - "fastboot"
+    - "bl2"
+    - "bl31"
+    - "teeos"
+    - "dtbo"
+
+byof_inputs:
+  zero_remote_blobs: true
+  local_partitions:
+    - "vendor"
+    - "odm"
+    - "boot"

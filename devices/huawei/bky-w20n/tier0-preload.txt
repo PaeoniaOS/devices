@@ -1,0 +1,8 @@
+# SPDX-License-Identifier: Apache-2.0
+# Huawei MatePad Air 2024 (Soft Light Edition) (bky-w20n) Hot Shared Libraries List
+/system/lib64/librender_service_base.z.so
+/system/lib64/librender_service.z.so
+/system/lib64/platformsdk/libace_compatible.z.so
+/system/lib64/chipset-pub-sdk/libipc_single.z.so
+/system/lib64/platformsdk/libmedia_client.z.so
+/system/lib64/libfaceauthservice.z.so

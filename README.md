@@ -42,6 +42,7 @@
 | Device | Codename | Form | SoC | Status | Repositories & Manifest |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | Xiaomi 15S Pro | `dijun` | `phone` | `xiaomi-xring-o1` | Stage 3 hardware bring-up with Day-0 `SELinux Enforcing=1` | [`xiaomi-xring-o1-bsp`](https://github.com/PaeoniaOS-Devices/xiaomi-xring-o1-bsp) / [`xiaomi-xring-o1-kernel`](https://github.com/PaeoniaOS-Devices/xiaomi-xring-o1-kernel) / [`devices/xiaomi/dijun/`](devices/xiaomi/dijun/) |
+| Huawei MatePad Air 2024 (Soft Light Edition) | `bky-w20n` | `tablet` | `hisilicon-charlotte` | Stage 3 hardware adaptation (dual-track `6.18.67-lts` / `5.10.43 #20` + native `SLG .130` V2.5 `Enforcing`, camera Stage 2 pending) | [`hisilicon-charlotte-bsp`](https://github.com/PaeoniaOS-Devices/hisilicon-charlotte-bsp) / [`hisilicon-charlotte-kernel`](https://github.com/PaeoniaOS-Devices/hisilicon-charlotte-kernel) / [`devices/huawei/bky-w20n/`](devices/huawei/bky-w20n/) |
 
 > [!TIP]
 > Browse the full active roster across 9 chipsets, 13 confirmed devices, and shared reuse pools in [`PORTING-MATRIX.md`](PORTING-MATRIX.md) ([简体中文](PORTING-MATRIX.zh-CN.md)). `Huawei Qingyun L420x` (`hisilicon-charlotte`, Stage 1 minimal boot with CPU/DRM live frames; native OHOS desktop blocked at `SA10`, GPU/HVGR not started) has public sources in [`hisilicon-charlotte-bsp`](https://github.com/PaeoniaOS-Devices/hisilicon-charlotte-bsp) and [`hisilicon-charlotte-kernel`](https://github.com/PaeoniaOS-Devices/hisilicon-charlotte-kernel), with manifest registration pending.
