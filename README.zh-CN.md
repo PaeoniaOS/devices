@@ -45,7 +45,7 @@
 | 华为 MatePad Air 2024 柔光版 | `bky-w20n` | `tablet` | `hisilicon-charlotte` | Stage 3 硬件适配（双轨 `6.18.67-lts` / `5.10.43 #20` 与原生 `SLG .130` V2.5 `Enforcing`，相机阶段 2 待解） | [`hisilicon-charlotte-bsp`](https://github.com/PaeoniaOS-Devices/hisilicon-charlotte-bsp) / [`hisilicon-charlotte-kernel`](https://github.com/PaeoniaOS-Devices/hisilicon-charlotte-kernel) / [`devices/huawei/bky-w20n/`](devices/huawei/bky-w20n/) |
 
 > [!TIP]
-> 覆盖 9 个芯片平台、13 台确认在研机型与公共复用池的完整实况见 [`PORTING-MATRIX.zh-CN.md`](PORTING-MATRIX.zh-CN.md)（[English](PORTING-MATRIX.md)）。华为擎云 L420x（`hisilicon-charlotte`，Stage 1 基础启动，CPU/DRM 已出实时帧，原生 OHOS 桌面受阻于 `SA10`，GPU/HVGR 未启动）已在 [`hisilicon-charlotte-bsp`](https://github.com/PaeoniaOS-Devices/hisilicon-charlotte-bsp) 与 [`hisilicon-charlotte-kernel`](https://github.com/PaeoniaOS-Devices/hisilicon-charlotte-kernel) 公开源码，机型档案待补齐登记。
+> 覆盖 10 个芯片平台、14 台确认在研机型与公共复用池的完整实况见 [`PORTING-MATRIX.zh-CN.md`](PORTING-MATRIX.zh-CN.md)（[English](PORTING-MATRIX.md)）。华为擎云 L420x（`hisilicon-charlotte`，Stage 1 基础启动，CPU/DRM 已出实时帧，原生 OHOS 桌面受阻于 `SA10`，GPU/HVGR 未启动）已在 [`hisilicon-charlotte-bsp`](https://github.com/PaeoniaOS-Devices/hisilicon-charlotte-bsp) 与 [`hisilicon-charlotte-kernel`](https://github.com/PaeoniaOS-Devices/hisilicon-charlotte-kernel) 公开源码，机型档案待补齐登记。
 
 ## 目录结构
 
