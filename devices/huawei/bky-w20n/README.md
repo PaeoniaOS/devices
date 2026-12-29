@@ -11,8 +11,8 @@ Device manifest and capability index for **Huawei MatePad Air 2024 (Soft Light E
 - **Hardware Adaptation**: [`PaeoniaOS-Devices/hisilicon-charlotte-bsp`](https://github.com/PaeoniaOS-Devices/hisilicon-charlotte-bsp) (`profiles/huawei/bky-w20n/`)
 - **Hardware & Driver Matrix**: [Huawei MatePad Air 2024 (Soft Light Edition) Hardware Status](https://github.com/PaeoniaOS-Devices/hisilicon-charlotte-bsp/blob/main/profiles/huawei/bky-w20n/HARDWARE.md)
 - **Kernel & DeviceTree**: [`PaeoniaOS-Devices/hisilicon-charlotte-kernel`](https://github.com/PaeoniaOS-Devices/hisilicon-charlotte-kernel) (`main`)
-- **Board Overlay (Private Incubation)**: [`PaeoniaOS-Devices/huawei-bky-w20n-overlay`](https://github.com/PaeoniaOS-Devices/huawei-bky-w20n-overlay)
-- **Firmware Quarantine (Permanent Private)**: [`PaeoniaOS-Devices/huawei-bky-w20n-firmware`](https://github.com/PaeoniaOS-Devices/huawei-bky-w20n-firmware)
+- **Board Overlay (Private Incubation)**: `PaeoniaOS-Devices/huawei-bky-w20n-overlay`
+- **Firmware Quarantine (Permanent Private)**: `PaeoniaOS-Devices/huawei-bky-w20n-firmware`
 
 ## Files in This Directory
 

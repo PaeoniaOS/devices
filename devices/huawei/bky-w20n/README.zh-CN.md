@@ -11,8 +11,8 @@
 - **用户态硬件适配仓**：[`PaeoniaOS-Devices/hisilicon-charlotte-bsp`](https://github.com/PaeoniaOS-Devices/hisilicon-charlotte-bsp)（`profiles/huawei/bky-w20n/`）
 - **硬件与驱动状态总表**：[查看硬件与驱动状态](https://github.com/PaeoniaOS-Devices/hisilicon-charlotte-bsp/blob/main/profiles/huawei/bky-w20n/HARDWARE.zh-CN.md)
 - **内核与设备树仓**：[`PaeoniaOS-Devices/hisilicon-charlotte-kernel`](https://github.com/PaeoniaOS-Devices/hisilicon-charlotte-kernel)（`main`）
-- **板级覆盖仓（私有孵化）**：[`PaeoniaOS-Devices/huawei-bky-w20n-overlay`](https://github.com/PaeoniaOS-Devices/huawei-bky-w20n-overlay)
-- **闭源固件隔离仓（永久私有）**：[`PaeoniaOS-Devices/huawei-bky-w20n-firmware`](https://github.com/PaeoniaOS-Devices/huawei-bky-w20n-firmware)
+- **板级覆盖仓（私有孵化）**：`PaeoniaOS-Devices/huawei-bky-w20n-overlay`
+- **闭源固件隔离仓（永久私有）**：`PaeoniaOS-Devices/huawei-bky-w20n-firmware`
 
 ## 本目录文件说明
 
