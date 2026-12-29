@@ -6,7 +6,7 @@
 
 **Supported Device Registry & Declarative Manifest Index for HarmonyOS & OpenHarmony Porting (`devices/<vendor>/<codename>/`)**
 
-> **Official Documentation**: [Supported Devices Matrix — PaeoniaOS Docs Portal](https://paeoniaos.com/devices/) | **[Active Porting Matrix (7 Chipsets / 10 Devices & Shared Pools)](PORTING-MATRIX.md)**  
+> **Official Documentation**: [Supported Devices Matrix — PaeoniaOS Docs Portal](https://paeoniaos.com/devices/) | **[Active Porting Matrix (9 Chipsets / 12 Devices & Shared Pools)](PORTING-MATRIX.md)**  
 > **Project Scope & Compliance**: **Bringing HarmonyOS to more devices.** PaeoniaOS is **not a standalone operating system**; it is an open-source project porting HarmonyOS & OpenHarmony to non-native hardware (BSP, verification, recovery, and tooling). Currently under active development with zero proprietary firmware or prebuilt commercial images hosted; see [`LEGAL.md`](https://github.com/PaeoniaOS/.github/blob/main/LEGAL.md).
 
 ---
@@ -21,7 +21,7 @@
 
 ### Active Bring-up & Full Porting Matrix
 
-- **Full Active Roster (7 Chipsets / 10 Confirmed Devices + 3 Pending + 3 Shared Pools)**: See **[`PORTING-MATRIX.md`](PORTING-MATRIX.md)** (Chinese: [`PORTING-MATRIX.zh-CN.md`](PORTING-MATRIX.zh-CN.md)) for the complete 2+2 repository links, stages, silicon teams, and cross-silicon reuse pool claim guide.
+- **Full Active Roster (9 Chipsets / 12 Confirmed Devices + 3 Pending + 3 Shared Pools)**: See **[`PORTING-MATRIX.md`](PORTING-MATRIX.md)** (Chinese: [`PORTING-MATRIX.zh-CN.md`](PORTING-MATRIX.zh-CN.md)) for the complete 2+2 repository links, stages, silicon teams, and cross-silicon reuse pool claim guide.
 - **Huawei Qingyun L420x** (`laptop`, `hisilicon-charlotte`, **Stage 1: Minimal Boot**): Stage 1 sources are published in [`hisilicon-charlotte-bsp`](https://github.com/PaeoniaOS-Devices/hisilicon-charlotte-bsp) and [`hisilicon-charlotte-kernel`](https://github.com/PaeoniaOS-Devices/hisilicon-charlotte-kernel) (stock unmodified UOS `5.10.97-arm64-desktop-full` kernel + empty patch series + optional `ion_compat.c`; `drm-query`/DRM splash/CPU software desktop render live frames; Ethernet SSH/SCP primary; `/dev/sdd7` data partition; native OpenHarmony desktop blocked at `SA10` visibility; `GPU/HVGR: Not started`; GPL-3.0-derived HDI VDI excluded by license boundary). Board manifest registration under `devices/huawei/qingyun-l420x/` is pending.
 
 ---
