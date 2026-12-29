@@ -6,7 +6,7 @@
 
 **面向 HarmonyOS / OpenHarmony 移植的适配设备索引与声明式机型档案仓（按 `devices/<厂商>/<代号>/` 二级目录管理）**
 
-> **官方文档专题**：[支持设备总览：PaeoniaOS 文档站](https://paeoniaos.com/zh/devices/)  
+> **官方文档专题**：[支持设备总览：PaeoniaOS 文档站](https://paeoniaos.com/zh/devices/) | **[全员在研设备花名册（7 大芯片组 / 10 台机型与三大公共池）](PORTING-MATRIX.zh-CN.md)**  
 > **项目定位与合规说明**：**把鸿蒙带到更多设备。** PaeoniaOS **并非独立操作系统**，而是将 HarmonyOS 与 OpenHarmony 移植到非原生硬件的开源项目（提供硬件适配层、内核校验、图形恢复与测试工具）。当前处于早期迭代阶段，公开仓库不托管闭源固件或商业预编译镜像；完整合规与非官方关联说明见 [`LEGAL.zh-CN.md`](https://github.com/PaeoniaOS/.github/blob/main/LEGAL.zh-CN.md)。
 
 ---
@@ -19,8 +19,9 @@
 
 > **实机安全验证口径**：`dijun`（`Xiaomi 15S Pro`，玄戒 `XRING O1`）已完成真机 **Day-0 `SELinux Enforcing=1`** 启动与策略校验（`neverallow == 0`，关键开机服务零可触发 AVC 拒绝）。详见 [Xiaomi 15S Pro 专题文档](https://paeoniaos.com/zh/devices/xiaomi-dijun)。
 
-### 适配推进中（待提交档案登记）
+### 全员在研设备花名册与适配推进中
 
+- **完整全员在研花名册（7 大芯片组 / 10 台确认在研机型 + 3 台待核实 + 3 大跨芯片公共池）**：详见 **[`PORTING-MATRIX.zh-CN.md`](PORTING-MATRIX.zh-CN.md)**（英文版：[`PORTING-MATRIX.md`](PORTING-MATRIX.md)），汇总全部 2+2 四件套仓库链接、当前 Stage、负责团队与公共复用池认领指引。
 - **华为擎云 L420x**（`laptop`，`hisilicon-charlotte`，**Stage 1 基础可启动**）：Stage 1 源码已发布于 [`hisilicon-charlotte-bsp`](https://github.com/PaeoniaOS-Devices/hisilicon-charlotte-bsp) 与 [`hisilicon-charlotte-kernel`](https://github.com/PaeoniaOS-Devices/hisilicon-charlotte-kernel)（原厂 UOS `5.10.97-arm64-desktop-full` 未改内核 + 空补丁序列 + 可选 `ion_compat.c`；`drm-query`/DRM splash/CPU 软件桌面已出实时帧；网口 SSH/SCP 为主、数据盘复用 `/dev/sdd7`；原生 OpenHarmony 桌面阻塞于 `SA10` 可见性；`GPU/HVGR` 未开始；GPL-3.0 衍生 HDI VDI 已按许可隔离排除）。待清单就绪后通过 PR 登记 `devices/huawei/qingyun-l420x/`。
 
 ---
