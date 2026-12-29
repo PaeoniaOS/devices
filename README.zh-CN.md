@@ -19,52 +19,32 @@
 <p align="center">
   <a href="PORTING-MATRIX.zh-CN.md">在研矩阵</a> |
   <a href="https://paeoniaos.com/zh/devices/">设备总览</a> |
-  <a href="https://paeoniaos.com/zh/devices/manifest-schema">清单规范</a> |
-  <a href="https://github.com/PaeoniaOS/PaeoniaOS">旗舰主仓</a> |
-  <a href="https://github.com/PaeoniaOS-Devices">PaeoniaOS-Devices</a>
+  <a href="https://paeoniaos.com/zh/porting/manifest-schema">清单规范</a> |
+  <a href="https://github.com/PaeoniaOS/PaeoniaOS">旗舰主仓</a>
 </p>
 
 > [!NOTE]
-> PaeoniaOS **并非独立操作系统**或发行版，不开发新操作系统。本仓库仅收录纯文本机型清单与能力配置，不托管厂商闭源固件或商业镜像，详见 [`PaeoniaOS/.github/LEGAL.zh-CN.md`](https://github.com/PaeoniaOS/.github/blob/main/LEGAL.zh-CN.md)。
-
-## `2+2` 芯片与机型分层架构
-
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PaeoniaOS/.github/main/brand/diagrams/porting-2plus2-zh-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/PaeoniaOS/.github/main/brand/diagrams/porting-2plus2-zh-light.svg" />
-    <img src="https://raw.githubusercontent.com/PaeoniaOS/.github/main/brand/diagrams/porting-2plus2-zh-light.svg" alt="PaeoniaOS 2+2 移植架构与工作区同步流程" width="100%" />
-  </picture>
-</p>
+> PaeoniaOS **并非独立操作系统**。本仓库仅收录纯文本机型清单与能力开关（零闭源固件）。详见 [`PaeoniaOS/.github/LEGAL.zh-CN.md`][legal]。
 
 ## 已登记设备
 
-| 机型 | 代号 | 形态 | 芯片平台 | 状态 | 仓库与档案 |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| 小米 15S Pro | `dijun` | `phone` | `xiaomi-xring-o1` | Stage 3 真机适配，已验证 Day-0 `SELinux Enforcing=1` | [`xiaomi-xring-o1-bsp`](https://github.com/PaeoniaOS-Devices/xiaomi-xring-o1-bsp) / [`xiaomi-xring-o1-kernel`](https://github.com/PaeoniaOS-Devices/xiaomi-xring-o1-kernel) / [`devices/xiaomi/dijun/`](devices/xiaomi/dijun/) |
+| 机型（代号） | 芯片平台 | 阶段 | 清单与芯片仓 |
+| :--- | :--- | :--- | :--- |
+| 小米 15S Pro（`dijun`） | `xiaomi-xring-o1` | `Stage 3` | [`dijun/`][m-dijun]、[xring-o1][x-bsp] |
 
 > [!TIP]
-> 覆盖 9 个芯片平台、13 台确认在研机型与公共复用池的完整实况见 [`PORTING-MATRIX.zh-CN.md`](PORTING-MATRIX.zh-CN.md)（[English](PORTING-MATRIX.md)）。华为擎云 L420x（`hisilicon-charlotte`，Stage 1 基础启动，CPU/DRM 已出实时帧，原生 OHOS 桌面受阻于 `SA10`，GPU/HVGR 未启动）已在 [`hisilicon-charlotte-bsp`](https://github.com/PaeoniaOS-Devices/hisilicon-charlotte-bsp) 与 [`hisilicon-charlotte-kernel`](https://github.com/PaeoniaOS-Devices/hisilicon-charlotte-kernel) 公开源码，机型档案待补齐登记。
+> 查看覆盖 **9 大芯片组 / 13 台确认机型**（含 `huawei/qingyun-l420x` Stage 1 与 `xiaomi/tschick` `MT5895`）的完整花名册：[`PORTING-MATRIX.zh-CN.md`](PORTING-MATRIX.zh-CN.md)（[English](PORTING-MATRIX.md)）。
 
 ## 目录结构
 
-每台已登记机型拥有独立目录 `devices/<厂商>/<代号>/`：
+每台已登记机型位于 `devices/<厂商>/<代号>/`：
 
 | 文件 | 用途 |
 | :--- | :--- |
-| `device.yaml` | 对照 `device.schema.json` 校验的声明式机型清单。 |
-| `capabilities.json` | 供 `PaeoniaOS/core` 控制中心读取的硬件能力开关表。 |
-| `tier0-preload.txt` | 16 核 EROFS 打包下保持免压的热高频共享库清单。 |
-| `README.md` / `README.zh-CN.md` | 双语机型简介、硬件矩阵链接与本地自检命令。 |
-
-<details>
-<summary>同芯片多机型复用与清单字段说明</summary>
-
-- `device.yaml` 按 [`PaeoniaOS/builder/schemas/device.schema.json`](https://github.com/PaeoniaOS/builder/blob/main/schemas/device.schema.json) 校验，包含 `soc.bsp_repo`、`soc.kernel_repo`、`soc.bsp_profile`、可选 `soc.device_overlay_repo`、`kernel.dtbo_target` 以及核心组件最低兼容版本。
-- 同芯片平台的多款机型各自维护 `devices/<厂商>/<代号>/` 目录，通过不同的 `bsp_profile` / `device_overlay_repo` 和 `dtbo_target` 复用共享的 `PaeoniaOS-Devices/<厂商>-<芯片>-{bsp,kernel}`。
-- `tier0-preload.txt` 列出在统一 16 核 EROFS 配置下需保留免压的热高频库（`>= 64 KiB` 热代码）。
-
-</details>
+| `device.yaml` | 对照 `device.schema.json` 校验的声明式机型清单 |
+| `capabilities.json` | 供 `control-center` 读取的硬件能力开关表 |
+| `tier0-preload.txt` | 16 核 EROFS 打包下保持免压的 `>= 64 KiB` 热库清单 |
+| `README.md` / `README.zh-CN.md` | 双语简介、硬件矩阵链接与本地自检命令 |
 
 ## 本地校验
 
@@ -75,11 +55,21 @@ python3 scripts/check_hygiene.py
 
 ## 参考资料与致谢
 
-- 核心上游规范：[OpenHarmony 官网](https://www.openharmony.cn/)（`Apache-2.0`）、[Linux Kernel 官方文档](https://docs.kernel.org/)（`GPL-2.0-only`）与 [Android 动态分区与 `liblp`](https://source.android.com/docs/core/ota/dynamic_partitions/implement)（`Apache-2.0`）
-- 分区与主线启动参考：[`erofs-utils`](https://git.kernel.org/pub/scm/linux/kernel/git/xiang/erofs-utils.git)、[`edk2-msm`（Renegade Project）](https://github.com/edk2-porting/edk2-msm)、[Xiaomi Kernel OpenSource（MiCode）](https://github.com/MiCode/Xiaomi_Kernel_OpenSource) 与 [Huawei Open Source Release Center](https://consumer.huawei.com/en/opensource/)
+- [OpenHarmony][ohos]（`Apache-2.0`）、[Linux Kernel 文档][kdocs]（`GPL-2.0-only`）、[Android `liblp`][liblp]（`Apache-2.0`）、[`erofs-utils`][erofs]、[`edk2-msm`][edk2]、[小米开源内核][micode]、[华为开源中心][hw-oss]
 - 完整 52 条上游参考资料目录：[paeoniaos.com/zh/community/references](https://paeoniaos.com/zh/community/references)
 
-## 相关链接与协议
+## 协议与贡献
 
-- 入口主仓与文档：[`PaeoniaOS/PaeoniaOS`](https://github.com/PaeoniaOS/PaeoniaOS) | [`paeoniaos.com/zh/devices/`](https://paeoniaos.com/zh/devices/) | [`PaeoniaOS/builder`](https://github.com/PaeoniaOS/builder) | [`DEVICE-GUIDELINES.zh-CN.md`](https://github.com/PaeoniaOS/.github/blob/main/DEVICE-GUIDELINES.zh-CN.md)
-- 协议与贡献：[Apache-2.0](LICENSE)。提交须附带 DCO 1.1 签名（`git commit -s`），详见 [`CONTRIBUTING.zh-CN.md`](https://github.com/PaeoniaOS/.github/blob/main/CONTRIBUTING.zh-CN.md)。独立开源项目，与任何硬件厂商无隶属关系。
+- 遵循 [Apache-2.0](LICENSE)。提交须带 DCO 1.1 签署（`git commit -s`），详见 [`PaeoniaOS/.github/CONTRIBUTING.zh-CN.md`][contrib]。独立开源项目，与任何硬件厂商无隶属关系。
+
+[legal]: https://github.com/PaeoniaOS/.github/blob/main/LEGAL.zh-CN.md
+[contrib]: https://github.com/PaeoniaOS/.github/blob/main/CONTRIBUTING.zh-CN.md
+[m-dijun]: devices/xiaomi/dijun/
+[x-bsp]: https://github.com/PaeoniaOS-Devices/xiaomi-xring-o1-bsp
+[ohos]: https://www.openharmony.cn/
+[kdocs]: https://docs.kernel.org/
+[liblp]: https://source.android.com/docs/core/ota/dynamic_partitions/implement
+[erofs]: https://git.kernel.org/pub/scm/linux/kernel/git/xiang/erofs-utils.git
+[edk2]: https://github.com/edk2-porting/edk2-msm
+[micode]: https://github.com/MiCode/Xiaomi_Kernel_OpenSource
+[hw-oss]: https://consumer.huawei.com/en/opensource/
