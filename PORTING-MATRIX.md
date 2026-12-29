@@ -1,12 +1,12 @@
 **English** | [简体中文](PORTING-MATRIX.zh-CN.md)
 
-# PaeoniaOS Active Porting Matrix (9 Chipsets / 13 Confirmed Devices)
+# PaeoniaOS Active Porting Matrix (10 Chipsets / 14 Confirmed Devices)
 
 > **Project Scope & Compliance**: **Bringing HarmonyOS to more devices.** PaeoniaOS is an open-source community porting HarmonyOS and OpenHarmony to non-native hardware (not a standalone operating system). Every active device follows the **2+2 repository layout** (`<chip-vendor>-<soc>-{bsp,kernel}` + `<brand>-<codename>-{overlay,firmware}`). All `*-firmware` repositories remain **permanently Private** and are never eligible for public release; private incubation repositories are readable by all members of `@PaeoniaOS-Devices/team-all-porters` (`triage`) and require a zero-binary clean-history export before public graduation. See [`TEAM-GOVERNANCE.md`](https://github.com/PaeoniaOS-Devices/.github/blob/main/TEAM-GOVERNANCE.md) and [`LEGAL.md`](https://github.com/PaeoniaOS/.github/blob/main/LEGAL.md).
 
 ---
 
-## 1. Confirmed Active Devices (9 Chipsets, 13 Devices)
+## 1. Confirmed Active Devices (10 Chipsets, 14 Devices)
 
 | # | Chipset (`SoC`) | Device Model (`Codename`) | Form Factor | Current Stage | Silicon Team & Maintainers | 2+2 Repository Quartet (`PaeoniaOS-Devices`) |
 | :---: | :--- | :--- | :---: | :--- | :--- | :--- |
@@ -23,6 +23,7 @@
 | 11 | **Apple `A9`** (`S8000 / S8003`) | **Apple iPhone 6s / 6s Plus** (`snowcastle`) | `phone` | **Incubating** (Boots OHOS 7.0 Desktop & Experimental PowerVR Acceleration on Hardware) | `team-apple-a9`<br>(`@NanoTurtle1145`) | BSP: [`apple-a9-bsp`](https://github.com/PaeoniaOS-Devices/apple-a9-bsp) *(Private)*<br>Kernel: [`apple-a9-kernel`](https://github.com/PaeoniaOS-Devices/apple-a9-kernel) *(Private)*<br>Overlay: [`apple-snowcastle-overlay`](https://github.com/PaeoniaOS-Devices/apple-snowcastle-overlay) *(Private)*<br>Firmware: [`apple-snowcastle-firmware`](https://github.com/PaeoniaOS-Devices/apple-snowcastle-firmware) *(Permanent Private)* |
 | 12 | **Qualcomm `SDM660`** (Snapdragon 660) | **OPPO R11s** (`r11s`) | `phone` | **Incubating** (Mainline Linux 7.2 + `edk2-msm` UEFI Base Ready; Porting in Progress) | `team-qualcomm-sdm660`<br>(`@NanoTurtle1145`) | BSP: [`qualcomm-sdm660-bsp`](https://github.com/PaeoniaOS-Devices/qualcomm-sdm660-bsp) *(Private)*<br>Kernel: [`qualcomm-sdm660-kernel`](https://github.com/PaeoniaOS-Devices/qualcomm-sdm660-kernel) *(Private)*<br>Overlay: [`oppo-r11s-overlay`](https://github.com/PaeoniaOS-Devices/oppo-r11s-overlay) *(Private)*<br>Firmware: [`oppo-r11s-firmware`](https://github.com/PaeoniaOS-Devices/oppo-r11s-firmware) *(Permanent Private)* |
 | 13 | **Xiaomi `XRING O1`** | **Xiaomi Pad 7S Pro 12.5** (`violin`) | `tablet` | **Incubating** (Private Bring-up) | `team-xiaomi-xring-o1`<br>(`@ChaYeWuu`) | BSP: [`xiaomi-xring-o1-bsp`](https://github.com/PaeoniaOS-Devices/xiaomi-xring-o1-bsp) *(Public)*<br>Kernel: [`xiaomi-xring-o1-kernel`](https://github.com/PaeoniaOS-Devices/xiaomi-xring-o1-kernel) *(Public)*<br>Overlay: [`xiaomi-violin-overlay`](https://github.com/PaeoniaOS-Devices/xiaomi-violin-overlay) *(Private)*<br>Firmware: [`xiaomi-violin-firmware`](https://github.com/PaeoniaOS-Devices/xiaomi-violin-firmware) *(Permanent Private)* |
+| 14 | **MediaTek `MT5895`** (Mali-G52 Bifrost v7) | **Xiaomi Mi TV Master 77 OLED** (`tschick` / `L77M7-Z1`) | `tv` | **Stage 0** (Incubating; Linux 6.18 LTS + Mainline `drm/panfrost` + Mesa PanVK / ANGLE-on-PanVK) | `team-mediatek-mt5895`<br>(`@Hi-Jiajun`) | BSP: [`mediatek-mt5895-bsp`](https://github.com/PaeoniaOS-Devices/mediatek-mt5895-bsp) *(Private)*<br>Kernel: [`mediatek-mt5895-kernel`](https://github.com/PaeoniaOS-Devices/mediatek-mt5895-kernel) *(Private)*<br>Overlay: [`xiaomi-tschick-overlay`](https://github.com/PaeoniaOS-Devices/xiaomi-tschick-overlay) *(Private)*<br>Firmware: [`xiaomi-tschick-firmware`](https://github.com/PaeoniaOS-Devices/xiaomi-tschick-firmware) *(Permanent Private)* |
 
 > **Note on Private Repository Links**: Private incubation and permanent firmware links are accessible to members of `PaeoniaOS-Devices` (`@PaeoniaOS-Devices/team-all-porters` holds read-only `triage` across all private repositories). External developers retain full autonomy over migrating code from their personal repositories.
 
