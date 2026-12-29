@@ -1,3 +1,5 @@
+# CI Scope — Verifies: reusable org hygiene & DCO 1.1 gate, local check_hygiene.py, and validate_registry.py structural & invariant checks across devices/<vendor>/<codename>/.
+# CI Scope — Does NOT verify: external JSON-Schema validation (run via PaeoniaOS/builder), on-device hardware capabilities, or kernel/BSP builds.
 name: PaeoniaOS/devices Registry Schema & Hygiene Gate
 
 on:

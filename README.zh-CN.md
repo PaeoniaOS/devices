@@ -53,6 +53,8 @@ python3 scripts/validate_registry.py
 python3 scripts/check_hygiene.py
 ```
 
+> **CI 校验边界**：公开 CI 运行组织卫生/DCO 1.1、`scripts/check_hygiene.py` 与 `scripts/validate_registry.py`；**不**执行外部 JSON-Schema 校验（由 `PaeoniaOS/builder` 负责）、私有仓访问或实机测试。
+
 ## 参考资料与致谢
 
 - [OpenHarmony][ohos]（`Apache-2.0`）、[Linux Kernel 文档][kdocs]（`GPL-2.0-only`）、[Android `liblp`][liblp]（`Apache-2.0`）、[`erofs-utils`][erofs]、[`edk2-msm`][edk2]、[小米开源内核][micode]、[华为开源中心][hw-oss]

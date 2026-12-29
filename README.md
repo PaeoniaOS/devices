@@ -53,6 +53,8 @@ python3 scripts/validate_registry.py
 python3 scripts/check_hygiene.py
 ```
 
+> **CI Scope**: Public CI runs org hygiene/DCO 1.1, `scripts/check_hygiene.py`, and `scripts/validate_registry.py`. It does **not** run external JSON-Schema checks (use `PaeoniaOS/builder`), verify private repos, or test hardware.
+
 ## References & Credits
 
 - [OpenHarmony][ohos] (`Apache-2.0`), [Linux Kernel Docs][kdocs] (`GPL-2.0-only`), [Android `liblp`][liblp] (`Apache-2.0`), [`erofs-utils`][erofs], [`edk2-msm`][edk2], [Xiaomi MiCode][micode], [Huawei Open Source][hw-oss]
