@@ -25,7 +25,7 @@
 </p>
 
 > [!NOTE]
-> PaeoniaOS is **not a standalone operating system** or distribution. This repository stores pure-text manifests and capability flags only (zero proprietary firmware or commercial images). See [`LEGAL.md`](https://github.com/PaeoniaOS/.github/blob/main/LEGAL.md).
+> PaeoniaOS is **not a standalone operating system** or distribution. This repository stores pure-text manifests and capability flags only (zero proprietary firmware or commercial images). See [`PaeoniaOS/.github/LEGAL.md`](https://github.com/PaeoniaOS/.github/blob/main/LEGAL.md).
 
 ## `2+2` Porting Layout
 
@@ -73,6 +73,12 @@ Each registered target lives in `devices/<vendor>/<codename>/`:
 python3 scripts/validate_registry.py
 python3 scripts/check_hygiene.py
 ```
+
+## References & Credits
+
+- Core upstream references: [OpenHarmony](https://www.openharmony.cn/) (`Apache-2.0`), [Linux Kernel Documentation](https://docs.kernel.org/) (`GPL-2.0-only`), and [Android Dynamic Partitions & `liblp`](https://source.android.com/docs/core/ota/dynamic_partitions/implement) (`Apache-2.0`)
+- Partition & mainline bring-up tooling: [`erofs-utils`](https://git.kernel.org/pub/scm/linux/kernel/git/xiang/erofs-utils.git), [`edk2-msm` (Renegade Project)](https://github.com/edk2-porting/edk2-msm), [Xiaomi Kernel OpenSource (MiCode)](https://github.com/MiCode/Xiaomi_Kernel_OpenSource), and [Huawei Open Source Release Center](https://consumer.huawei.com/en/opensource/)
+- Full upstream catalog: [paeoniaos.com/community/references](https://paeoniaos.com/community/references)
 
 ## Links & License
 

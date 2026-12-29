@@ -25,7 +25,7 @@
 </p>
 
 > [!NOTE]
-> PaeoniaOS **并非独立操作系统**或发行版，不开发新操作系统。本仓库仅收录纯文本机型清单与能力配置，不托管厂商闭源固件或商业镜像，详见 [`LEGAL.zh-CN.md`](https://github.com/PaeoniaOS/.github/blob/main/LEGAL.zh-CN.md)。
+> PaeoniaOS **并非独立操作系统**或发行版，不开发新操作系统。本仓库仅收录纯文本机型清单与能力配置，不托管厂商闭源固件或商业镜像，详见 [`PaeoniaOS/.github/LEGAL.zh-CN.md`](https://github.com/PaeoniaOS/.github/blob/main/LEGAL.zh-CN.md)。
 
 ## `2+2` 芯片与机型分层架构
 
@@ -73,6 +73,12 @@
 python3 scripts/validate_registry.py
 python3 scripts/check_hygiene.py
 ```
+
+## 参考资料与致谢
+
+- 核心上游规范：[OpenHarmony 官网](https://www.openharmony.cn/)（`Apache-2.0`）、[Linux Kernel 官方文档](https://docs.kernel.org/)（`GPL-2.0-only`）与 [Android 动态分区与 `liblp`](https://source.android.com/docs/core/ota/dynamic_partitions/implement)（`Apache-2.0`）
+- 分区与主线启动参考：[`erofs-utils`](https://git.kernel.org/pub/scm/linux/kernel/git/xiang/erofs-utils.git)、[`edk2-msm`（Renegade Project）](https://github.com/edk2-porting/edk2-msm)、[Xiaomi Kernel OpenSource（MiCode）](https://github.com/MiCode/Xiaomi_Kernel_OpenSource) 与 [Huawei Open Source Release Center](https://consumer.huawei.com/en/opensource/)
+- 完整 52 条上游参考资料目录：[paeoniaos.com/zh/community/references](https://paeoniaos.com/zh/community/references)
 
 ## 相关链接与协议
 
