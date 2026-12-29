@@ -1,12 +1,12 @@
 [English](PORTING-MATRIX.md) | **简体中文**
 
-# PaeoniaOS 全员在研设备花名册（9 大芯片组 / 12 台确认在研机型）
+# PaeoniaOS 全员在研设备花名册（9 大芯片组 / 13 台确认在研机型）
 
 > **项目定位与合规红线**：**把鸿蒙带到更多设备。** PaeoniaOS 是将 HarmonyOS 与 OpenHarmony 移植到非原生硬件的开源社区（并非独立操作系统）。每台确认在研机型均配备 **2+2 标准四件套仓库**（`<芯片厂商>-<芯片>-{bsp,kernel}` + `<品牌>-<代号>-{overlay,firmware}`）。全部 `*-firmware` 仓库**永久保持私有**且永不翻公；`PaeoniaOS-Devices` 内全部私仓均向 `@PaeoniaOS-Devices/team-all-porters` 开放只读 `triage` 互看，私有源码仓毕业转公前须经零二进制干净历史脱敏导出。详见 [`TEAM-GOVERNANCE.zh-CN.md`](https://github.com/PaeoniaOS-Devices/.github/blob/main/TEAM-GOVERNANCE.zh-CN.md) 与 [`LEGAL.zh-CN.md`](https://github.com/PaeoniaOS/.github/blob/main/LEGAL.zh-CN.md)。
 
 ---
 
-## 1. 确认在研机型总表（9 大芯片组 / 12 台设备）
+## 1. 确认在研机型总表（9 大芯片组 / 13 台设备）
 
 | 序号 | 芯片平台（`SoC`） | 机型名称（代号） | 形态 | 当前阶段 | 负责团队与维护者 | 2+2 四件套仓库链接（`PaeoniaOS-Devices`） |
 | :---: | :--- | :--- | :---: | :--- | :--- | :--- |
@@ -22,6 +22,7 @@
 | 10 | **联发科天玑 `MT6855`**（天玑 7020） | **摩托罗拉 Moto G54 5G**（`cancunf`） | `phone` | **私有孵化**（适配推进中） | `team-mediatek-mt6855`<br>（`@Cookie222333`） | BSP：[`mediatek-mt6855-bsp`](https://github.com/PaeoniaOS-Devices/mediatek-mt6855-bsp)（私有孵化）<br>Kernel：[`mediatek-mt6855-kernel`](https://github.com/PaeoniaOS-Devices/mediatek-mt6855-kernel)（私有孵化）<br>Overlay：[`motorola-cancunf-overlay`](https://github.com/PaeoniaOS-Devices/motorola-cancunf-overlay)（私有孵化）<br>Firmware：[`motorola-cancunf-firmware`](https://github.com/PaeoniaOS-Devices/motorola-cancunf-firmware)（永久私有） |
 | 11 | **Apple `A9`**（`S8000 / S8003`） | **Apple iPhone 6s / 6s Plus**（`snowcastle`） | `phone` | **私有孵化**（已实机进入 OHOS 7.0 桌面与实验性 PowerVR 硬件加速） | `team-apple-a9`<br>（`@NanoTurtle1145`） | BSP：[`apple-a9-bsp`](https://github.com/PaeoniaOS-Devices/apple-a9-bsp)（私有孵化）<br>Kernel：[`apple-a9-kernel`](https://github.com/PaeoniaOS-Devices/apple-a9-kernel)（私有孵化）<br>Overlay：[`apple-snowcastle-overlay`](https://github.com/PaeoniaOS-Devices/apple-snowcastle-overlay)（私有孵化）<br>Firmware：[`apple-snowcastle-firmware`](https://github.com/PaeoniaOS-Devices/apple-snowcastle-firmware)（永久私有） |
 | 12 | **高通骁龙 `SDM660`**（骁龙 660） | **OPPO R11s**（`r11s`） | `phone` | **私有孵化**（主线 Linux 7.2 + `edk2-msm` UEFI 底座就绪，适配推进中） | `team-qualcomm-sdm660`<br>（`@NanoTurtle1145`） | BSP：[`qualcomm-sdm660-bsp`](https://github.com/PaeoniaOS-Devices/qualcomm-sdm660-bsp)（私有孵化）<br>Kernel：[`qualcomm-sdm660-kernel`](https://github.com/PaeoniaOS-Devices/qualcomm-sdm660-kernel)（私有孵化）<br>Overlay：[`oppo-r11s-overlay`](https://github.com/PaeoniaOS-Devices/oppo-r11s-overlay)（私有孵化）<br>Firmware：[`oppo-r11s-firmware`](https://github.com/PaeoniaOS-Devices/oppo-r11s-firmware)（永久私有） |
+| 13 | **小米玄戒 `XRING O1`** | **小米平板 7S Pro 12.5**（`violin`） | `tablet` | **私有孵化**（适配推进中） | `team-xiaomi-xring-o1`<br>（`@ChaYeWuu`） | BSP：[`xiaomi-xring-o1-bsp`](https://github.com/PaeoniaOS-Devices/xiaomi-xring-o1-bsp)（公开）<br>Kernel：[`xiaomi-xring-o1-kernel`](https://github.com/PaeoniaOS-Devices/xiaomi-xring-o1-kernel)（公开）<br>Overlay：[`xiaomi-violin-overlay`](https://github.com/PaeoniaOS-Devices/xiaomi-violin-overlay)（私有孵化）<br>Firmware：[`xiaomi-violin-firmware`](https://github.com/PaeoniaOS-Devices/xiaomi-violin-firmware)（永久私有） |
 
 > **私有仓库访问说明**：私有孵化仓与永久固件仓仅对 `PaeoniaOS-Devices` 组织成员开放（`@PaeoniaOS-Devices/team-all-porters` 享有全组织私仓只读 `triage` 互看权限）。各外部开发者完全自主决定何时将个人仓业务代码迁入组织并保留原始 Git 署名。
 
@@ -34,7 +35,6 @@
 | 设备代号 | 机型名称 | 芯片平台 | 当前状态说明 |
 | :--- | :--- | :--- | :--- |
 | `fuxi` | **小米 13** | 高通 `SM8550`（骁龙 8 Gen 2） | `qualcomm-sm8550-{bsp,kernel}` 内已预留骨架目录，待确认活跃维护者与实机日志。 |
-| `violin` | **小米平板 7S Pro** | 小米玄戒 `XRING O1` | 已列入玄戒 O1 UEFI 与无线调研范围，待确认独立设备维护者并开启专属建仓。 |
 | `gaokun` | **华为 MateBook E Go** | 高通骁龙 8cx Gen 3（`SC8280XP`） | 已有活跃主线 Linux + Vulkan 探索（`@SZTMBABY`），待确认 HarmonyOS / OpenHarmony 移植意向后启动新芯片接入。 |
 
 ---

@@ -1,12 +1,12 @@
 **English** | [简体中文](PORTING-MATRIX.zh-CN.md)
 
-# PaeoniaOS Active Porting Matrix (9 Chipsets / 12 Confirmed Devices)
+# PaeoniaOS Active Porting Matrix (9 Chipsets / 13 Confirmed Devices)
 
 > **Project Scope & Compliance**: **Bringing HarmonyOS to more devices.** PaeoniaOS is an open-source community porting HarmonyOS and OpenHarmony to non-native hardware (not a standalone operating system). Every active device follows the **2+2 repository layout** (`<chip-vendor>-<soc>-{bsp,kernel}` + `<brand>-<codename>-{overlay,firmware}`). All `*-firmware` repositories remain **permanently Private** and are never eligible for public release; private incubation repositories are readable by all members of `@PaeoniaOS-Devices/team-all-porters` (`triage`) and require a zero-binary clean-history export before public graduation. See [`TEAM-GOVERNANCE.md`](https://github.com/PaeoniaOS-Devices/.github/blob/main/TEAM-GOVERNANCE.md) and [`LEGAL.md`](https://github.com/PaeoniaOS/.github/blob/main/LEGAL.md).
 
 ---
 
-## 1. Confirmed Active Devices (9 Chipsets, 12 Devices)
+## 1. Confirmed Active Devices (9 Chipsets, 13 Devices)
 
 | # | Chipset (`SoC`) | Device Model (`Codename`) | Form Factor | Current Stage | Silicon Team & Maintainers | 2+2 Repository Quartet (`PaeoniaOS-Devices`) |
 | :---: | :--- | :--- | :---: | :--- | :--- | :--- |
@@ -22,6 +22,7 @@
 | 10 | **MediaTek `MT6855`** (Dimensity 7020) | **Motorola Moto G54 5G** (`cancunf`) | `phone` | **Incubating** (Private Bring-up) | `team-mediatek-mt6855`<br>(`@Cookie222333`) | BSP: [`mediatek-mt6855-bsp`](https://github.com/PaeoniaOS-Devices/mediatek-mt6855-bsp) *(Private)*<br>Kernel: [`mediatek-mt6855-kernel`](https://github.com/PaeoniaOS-Devices/mediatek-mt6855-kernel) *(Private)*<br>Overlay: [`motorola-cancunf-overlay`](https://github.com/PaeoniaOS-Devices/motorola-cancunf-overlay) *(Private)*<br>Firmware: [`motorola-cancunf-firmware`](https://github.com/PaeoniaOS-Devices/motorola-cancunf-firmware) *(Permanent Private)* |
 | 11 | **Apple `A9`** (`S8000 / S8003`) | **Apple iPhone 6s / 6s Plus** (`snowcastle`) | `phone` | **Incubating** (Boots OHOS 7.0 Desktop & Experimental PowerVR Acceleration on Hardware) | `team-apple-a9`<br>(`@NanoTurtle1145`) | BSP: [`apple-a9-bsp`](https://github.com/PaeoniaOS-Devices/apple-a9-bsp) *(Private)*<br>Kernel: [`apple-a9-kernel`](https://github.com/PaeoniaOS-Devices/apple-a9-kernel) *(Private)*<br>Overlay: [`apple-snowcastle-overlay`](https://github.com/PaeoniaOS-Devices/apple-snowcastle-overlay) *(Private)*<br>Firmware: [`apple-snowcastle-firmware`](https://github.com/PaeoniaOS-Devices/apple-snowcastle-firmware) *(Permanent Private)* |
 | 12 | **Qualcomm `SDM660`** (Snapdragon 660) | **OPPO R11s** (`r11s`) | `phone` | **Incubating** (Mainline Linux 7.2 + `edk2-msm` UEFI Base Ready; Porting in Progress) | `team-qualcomm-sdm660`<br>(`@NanoTurtle1145`) | BSP: [`qualcomm-sdm660-bsp`](https://github.com/PaeoniaOS-Devices/qualcomm-sdm660-bsp) *(Private)*<br>Kernel: [`qualcomm-sdm660-kernel`](https://github.com/PaeoniaOS-Devices/qualcomm-sdm660-kernel) *(Private)*<br>Overlay: [`oppo-r11s-overlay`](https://github.com/PaeoniaOS-Devices/oppo-r11s-overlay) *(Private)*<br>Firmware: [`oppo-r11s-firmware`](https://github.com/PaeoniaOS-Devices/oppo-r11s-firmware) *(Permanent Private)* |
+| 13 | **Xiaomi `XRING O1`** | **Xiaomi Pad 7S Pro 12.5** (`violin`) | `tablet` | **Incubating** (Private Bring-up) | `team-xiaomi-xring-o1`<br>(`@ChaYeWuu`) | BSP: [`xiaomi-xring-o1-bsp`](https://github.com/PaeoniaOS-Devices/xiaomi-xring-o1-bsp) *(Public)*<br>Kernel: [`xiaomi-xring-o1-kernel`](https://github.com/PaeoniaOS-Devices/xiaomi-xring-o1-kernel) *(Public)*<br>Overlay: [`xiaomi-violin-overlay`](https://github.com/PaeoniaOS-Devices/xiaomi-violin-overlay) *(Private)*<br>Firmware: [`xiaomi-violin-firmware`](https://github.com/PaeoniaOS-Devices/xiaomi-violin-firmware) *(Permanent Private)* |
 
 > **Note on Private Repository Links**: Private incubation and permanent firmware links are accessible to members of `PaeoniaOS-Devices` (`@PaeoniaOS-Devices/team-all-porters` holds read-only `triage` across all private repositories). External developers retain full autonomy over migrating code from their personal repositories.
 
@@ -34,7 +35,6 @@ The following devices have early research references or placeholder profiles and
 | Codename | Device Model | Silicon Family | Current Status |
 | :--- | :--- | :--- | :--- |
 | `fuxi` | **Xiaomi 13** | Qualcomm `SM8550` (Snapdragon 8 Gen 2) | Bootstrap profile reserved in `qualcomm-sm8550-{bsp,kernel}`; awaiting confirmed active maintainer and hardware logs. |
-| `violin` | **Xiaomi Pad 7S Pro** | Xiaomi `XRING O1` | Referenced in XRING O1 UEFI / wireless research; awaiting dedicated device maintainer confirmation. |
 | `gaokun` | **Huawei MateBook E Go** | Qualcomm Snapdragon 8cx Gen 3 (`SC8280XP`) | Active mainline Linux + Vulkan research (`@SZTMBABY`); awaiting OpenHarmony / HarmonyOS porting confirmation and silicon intake. |
 
 ---
