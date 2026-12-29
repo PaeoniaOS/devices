@@ -1,30 +1,72 @@
 **English** | [简体中文](README.zh-CN.md)
 
-# PaeoniaOS/devices
+<p align="center">
+  <img src="https://raw.githubusercontent.com/PaeoniaOS/.github/main/brand/paeonia-icon.svg" width="68" height="68" alt="PaeoniaOS Emblem" />
+</p>
 
-[![CI](https://github.com/PaeoniaOS/devices/actions/workflows/ci.yml/badge.svg)](https://github.com/PaeoniaOS/devices/actions/workflows/ci.yml) [![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-23644C)](LICENSE) [![Docs](https://img.shields.io/badge/Docs-paeoniaos.com-D62846)](https://paeoniaos.com/devices/)
+<h1 align="center">PaeoniaOS/devices</h1>
 
-Declarative device manifests (`devices/<vendor>/<codename>/`) and the active porting matrix for HarmonyOS & OpenHarmony targets. PaeoniaOS is not a standalone OS distribution and hosts zero vendor firmware or commercial system images; see [`LEGAL.md`](https://github.com/PaeoniaOS/.github/blob/main/LEGAL.md).
+<p align="center">
+  Declarative device manifests and the active porting registry for HarmonyOS &amp; OpenHarmony hardware bring-up
+</p>
+
+<p align="center">
+  <a href="https://github.com/PaeoniaOS/devices/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/PaeoniaOS/devices/actions/workflows/ci.yml/badge.svg" /></a>
+  <a href="LICENSE"><img alt="License: Apache-2.0" src="https://img.shields.io/badge/License-Apache--2.0-23644C" /></a>
+  <a href="https://paeoniaos.com/devices/"><img alt="Docs" src="https://img.shields.io/badge/Docs-paeoniaos.com-D62846" /></a>
+</p>
+
+<p align="center">
+  <a href="PORTING-MATRIX.md">Porting Matrix</a> |
+  <a href="https://paeoniaos.com/devices/">Device Portal</a> |
+  <a href="https://paeoniaos.com/devices/manifest-schema">Manifest Schema</a> |
+  <a href="https://github.com/PaeoniaOS/PaeoniaOS">Hub Repo</a> |
+  <a href="https://github.com/PaeoniaOS-Devices">PaeoniaOS-Devices</a>
+</p>
+
+> [!NOTE]
+> PaeoniaOS is **not a standalone operating system** or distribution. This repository stores pure-text manifests and capability flags only (zero proprietary firmware or commercial images). See [`LEGAL.md`](https://github.com/PaeoniaOS/.github/blob/main/LEGAL.md).
+
+## `2+2` Porting Layout
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PaeoniaOS/.github/main/brand/diagrams/porting-2plus2-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/PaeoniaOS/.github/main/brand/diagrams/porting-2plus2-light.svg" />
+    <img src="https://raw.githubusercontent.com/PaeoniaOS/.github/main/brand/diagrams/porting-2plus2-light.svg" alt="PaeoniaOS 2+2 Porting Architecture and Workspace Workflow" width="100%" />
+  </picture>
+</p>
 
 ## Registered Devices
 
-| Device | Codename | Form | SoC | Status | Repos & Manifest |
+| Device | Codename | Form | SoC | Status | Repositories & Manifest |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| Xiaomi 15S Pro | `dijun` | `phone` | `xiaomi-xring-o1` | Stage 3: hardware adaptation; Day-0 `SELinux Enforcing=1` (`neverallow == 0`) | [`xiaomi-xring-o1-bsp`](https://github.com/PaeoniaOS-Devices/xiaomi-xring-o1-bsp) / [`xiaomi-xring-o1-kernel`](https://github.com/PaeoniaOS-Devices/xiaomi-xring-o1-kernel) / [`devices/xiaomi/dijun/`](devices/xiaomi/dijun/) |
+| Xiaomi 15S Pro | `dijun` | `phone` | `xiaomi-xring-o1` | Stage 3 hardware bring-up with Day-0 `SELinux Enforcing=1` | [`xiaomi-xring-o1-bsp`](https://github.com/PaeoniaOS-Devices/xiaomi-xring-o1-bsp) / [`xiaomi-xring-o1-kernel`](https://github.com/PaeoniaOS-Devices/xiaomi-xring-o1-kernel) / [`devices/xiaomi/dijun/`](devices/xiaomi/dijun/) |
 
-Full active roster (9 SoCs, 13 confirmed devices, and shared reuse pools): [`PORTING-MATRIX.md`](PORTING-MATRIX.md) ([简体中文](PORTING-MATRIX.zh-CN.md)). `Huawei Qingyun L420x` (`hisilicon-charlotte`, Stage 1 minimal boot with CPU/DRM frames; native OHOS desktop blocked at `SA10`, GPU/HVGR not started) has public sources in [`hisilicon-charlotte-bsp`](https://github.com/PaeoniaOS-Devices/hisilicon-charlotte-bsp) and [`hisilicon-charlotte-kernel`](https://github.com/PaeoniaOS-Devices/hisilicon-charlotte-kernel); manifest registration is pending.
+> [!TIP]
+> Browse the full active roster across 9 chipsets, 13 confirmed devices, and shared reuse pools in [`PORTING-MATRIX.md`](PORTING-MATRIX.md) ([简体中文](PORTING-MATRIX.zh-CN.md)). `Huawei Qingyun L420x` (`hisilicon-charlotte`, Stage 1 minimal boot with CPU/DRM live frames; native OHOS desktop blocked at `SA10`, GPU/HVGR not started) has public sources in [`hisilicon-charlotte-bsp`](https://github.com/PaeoniaOS-Devices/hisilicon-charlotte-bsp) and [`hisilicon-charlotte-kernel`](https://github.com/PaeoniaOS-Devices/hisilicon-charlotte-kernel), with manifest registration pending.
 
 ## Directory Layout
 
-Each registered device owns `devices/<vendor>/<codename>/` with:
-- `device.yaml`: manifest validated against [`PaeoniaOS/builder/schemas/device.schema.json`](https://github.com/PaeoniaOS/builder/blob/main/schemas/device.schema.json) (`soc.bsp_repo`, `soc.kernel_repo`, `soc.bsp_profile`, optional `soc.device_overlay_repo`, `kernel.dtbo_target`, `compatibility`).
-- `capabilities.json`: hardware capability switches read by `PaeoniaOS/core/device-parts/control-center`.
-- `tier0-preload.txt`: hot shared libraries (`>= 64 KiB`) kept uncompressed in the 16-worker EROFS profile.
-- `README.md` & `README.zh-CN.md`: board summary, hardware matrix link, and local checks.
+Each registered target lives in `devices/<vendor>/<codename>/`:
 
-Sibling devices on the same SoC each get their own `devices/<vendor>/<codename>/` directory while sharing `PaeoniaOS-Devices/<vendor>-<soc>-{bsp,kernel}` via distinct `bsp_profile` / `device_overlay_repo` and `dtbo_target` entries.
+| File | Role |
+| :--- | :--- |
+| `device.yaml` | Declarative manifest validated against `device.schema.json`. |
+| `capabilities.json` | Hardware capability flags read by `PaeoniaOS/core` `control-center`. |
+| `tier0-preload.txt` | Hot shared libraries kept uncompressed under the 16-worker EROFS profile. |
+| `README.md` / `README.zh-CN.md` | Bilingual board summary, hardware matrix link, and local checks. |
 
-## Validation
+<details>
+<summary>Multi-device SoC sharing &amp; manifest fields</summary>
+
+- `device.yaml` is validated against [`PaeoniaOS/builder/schemas/device.schema.json`](https://github.com/PaeoniaOS/builder/blob/main/schemas/device.schema.json) and records `soc.bsp_repo`, `soc.kernel_repo`, `soc.bsp_profile`, optional `soc.device_overlay_repo`, `kernel.dtbo_target`, and `compatibility` pins.
+- Sibling devices on the same chipset each get their own `devices/<vendor>/<codename>/` directory while sharing `PaeoniaOS-Devices/<vendor>-<soc>-{bsp,kernel}` through distinct `bsp_profile` or `device_overlay_repo` entries and `dtbo_target` overlays.
+- `tier0-preload.txt` lists hot shared libraries (`>= 64 KiB` hot code) kept uncompressed in the 16-worker EROFS build profile.
+
+</details>
+
+## Local Validation
 
 ```bash
 python3 scripts/validate_registry.py
@@ -34,4 +76,4 @@ python3 scripts/check_hygiene.py
 ## Links & License
 
 - Entry hub & docs: [`PaeoniaOS/PaeoniaOS`](https://github.com/PaeoniaOS/PaeoniaOS) | [`paeoniaos.com/devices/`](https://paeoniaos.com/devices/) | [`PaeoniaOS/builder`](https://github.com/PaeoniaOS/builder) | [`DEVICE-GUIDELINES.md`](https://github.com/PaeoniaOS/.github/blob/main/DEVICE-GUIDELINES.md)
-- License & contributing: [Apache-2.0](LICENSE). Commits require DCO 1.1 sign-off (`git commit -s`); see [`CONTRIBUTING.md`](https://github.com/PaeoniaOS/.github/blob/main/CONTRIBUTING.md). Independent open-source project; not affiliated with any hardware vendor.
+- License & contributing: [Apache-2.0](LICENSE). Commits require DCO 1.1 sign-off (`git commit -s`); see [`CONTRIBUTING.md`](https://github.com/PaeoniaOS/.github/blob/main/CONTRIBUTING.md). Independent open-source project, unaffiliated with any hardware vendor.
