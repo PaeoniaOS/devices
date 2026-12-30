@@ -33,7 +33,7 @@
 | Xiaomi 15S Pro (`dijun`) | `xiaomi-xring-o1` | `Stage 3` | [`dijun/`][m-dijun], [xring-o1][x-bsp] |
 
 > [!TIP]
-> See [`PORTING-MATRIX.md`](PORTING-MATRIX.md) ([简体中文](PORTING-MATRIX.zh-CN.md)) for all **9 chipsets / 13 confirmed devices** (including `huawei/qingyun-l420x` Stage 1 and `xiaomi/tschick` on `MT5895`).
+> See [`PORTING-MATRIX.md`](PORTING-MATRIX.md) ([简体中文](PORTING-MATRIX.zh-CN.md)) for all **10 chipsets / 14 confirmed devices** (including `huawei/qingyun-l420x` Stage 1, `xiaomi/dada` on `SM8750`, and `xiaomi/tschick` on `MT5895`).
 
 ## Directory Layout
 

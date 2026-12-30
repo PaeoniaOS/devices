@@ -33,7 +33,7 @@
 | 小米 15S Pro（`dijun`） | `xiaomi-xring-o1` | `Stage 3` | [`dijun/`][m-dijun]、[xring-o1][x-bsp] |
 
 > [!TIP]
-> 查看覆盖 **9 大芯片组 / 13 台确认机型**（含 `huawei/qingyun-l420x` Stage 1 与 `xiaomi/tschick` `MT5895`）的完整花名册：[`PORTING-MATRIX.zh-CN.md`](PORTING-MATRIX.zh-CN.md)（[English](PORTING-MATRIX.md)）。
+> 查看覆盖 **10 大芯片组 / 14 台确认机型**（含 `huawei/qingyun-l420x` Stage 1、`xiaomi/dada` `SM8750` 与 `xiaomi/tschick` `MT5895`）的完整花名册：[`PORTING-MATRIX.zh-CN.md`](PORTING-MATRIX.zh-CN.md)（[English](PORTING-MATRIX.md)）。
 
 ## 目录结构
 
