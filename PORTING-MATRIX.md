@@ -1,6 +1,6 @@
 **English** | [简体中文](PORTING-MATRIX.zh-CN.md)
 
-# PaeoniaOS Active Porting Matrix (10 Chipsets / 14 Devices)
+# PaeoniaOS Active Porting Matrix (11 Chipsets / 15 Devices)
 
 PaeoniaOS ports HarmonyOS and OpenHarmony to non-native hardware (not a standalone OS). Every device uses the `2+2` repository layout (`<vendor>-<soc>-{bsp,kernel}` + `<brand>-<codename>-{overlay,firmware}`). Private incubation and permanent-private firmware repos are rendered in inline code only (zero public 404 links). See [`TEAM-GOVERNANCE.md`][gov] and [`LEGAL.md`][legal].
 
@@ -11,7 +11,7 @@ PaeoniaOS ports HarmonyOS and OpenHarmony to non-native hardware (not a standalo
 | Xiaomi 15S Pro (`dijun`) | `XRING O1` | `Stage 3` | [xring-bsp][x-bsp], [xring-kern][x-kern], [manifest][m-dijun] |
 | Qingyun L420x (`qingyun-l420x`) | `Kirin 9000C` | `Stage 1` | [charlotte-bsp][h-bsp], [charlotte-kern][h-kern] |
 
-## 2. Community & Incubating Devices (12 Devices)
+## 2. Community & Incubating Devices (13 Devices)
 
 | Device (`Codename`) | SoC | Stage | Maintainer |
 | :--- | :--- | :--- | :--- |
@@ -25,6 +25,7 @@ PaeoniaOS ports HarmonyOS and OpenHarmony to non-native hardware (not a standalo
 | Xiaomi Pad 6S Pro (`sheng`) | `SM8550` | `Incubating` | `@Mark8924` |
 | Huawei MatePad 11 (`dby-w09`) | `SM8250` | `Incubating` | `@UBC2008` |
 | Xiaomi Pad 5 Pro (`elish`) | `SM8250-AC` | `Incubating` | `@Lw5959` |
+| Redmi Note 10 Pro 5G (`chopin`) | `MT6891` | `Incubating` | `@Dream-s-Wang` |
 | Moto G54 5G (`cancunf`) | `MT6855` | `Incubating` | `@Cookie222333` |
 | Mi TV Master 77 (`tschick`) | `MT5895` | `Stage 0` | `@Hi-Jiajun` |
 
@@ -37,6 +38,7 @@ PaeoniaOS ports HarmonyOS and OpenHarmony to non-native hardware (not a standalo
 - **`apple/snowcastle`** (`phone`, Apple A9 `S8000`/`S8003`): Boots OHOS 7.0 desktop on 16 KiB-page mainline Linux with experimental PowerVR Vulkan; private `apple-a9-{bsp,kernel}` and `apple-snowcastle-{overlay,firmware}`.
 - **`oppo/r11s`** (`phone`, SDM660): Mainline Linux + `edk2-msm` UEFI base ready, Freedreno `FD5xx` in progress; private `qualcomm-sdm660-{bsp,kernel}` and `oppo-r11s-{overlay,firmware}`.
 - **Qualcomm incubating boards** (`oneplus/opd2513`, `honor/aap-an00`, `xiaomi/dada`, `xiaomi/sheng`, `huawei/dby-w09`, `xiaomi/elish`): Private `qualcomm-{sm8850,sm8750,sm8550,sm8250}-{bsp,kernel}` and `<brand>-<codename>-{overlay,firmware}` sharing private `PaeoniaOS-Devices/qualcomm-common`.
+- **`xiaomi/chopin`** (`phone`, Redmi Note 10 Pro 5G China 5G edition, MT6891 Dimensity 1100): Private `mediatek-mt6891-{bsp,kernel}` and `xiaomi-chopin-{overlay,firmware}`.
 - **`motorola/cancunf`** (`phone`, MT6855 Dimensity 7020): Private `mediatek-mt6855-{bsp,kernel}` and `motorola-cancunf-{overlay,firmware}`.
 - **`xiaomi/tschick`** (`tv`, Xiaomi Mi TV Master 77 OLED / `L77M7-Z1`, MT5895 Mali-G52 Bifrost v7): Stage 0 incubation targeting Linux 6.18 LTS + mainline `drm/panfrost` + Mesa PanVK / ANGLE-on-PanVK; private `mediatek-mt5895-{bsp,kernel}` and `xiaomi-tschick-{overlay,firmware}`.
 - **Member read access**: All porting members of `PaeoniaOS-Devices` hold read-only `triage` access across private incubation repositories; external developers keep full autonomy over code migration and Git authorship.
