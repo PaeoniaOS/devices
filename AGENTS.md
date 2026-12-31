@@ -2,12 +2,12 @@
 
 ## 1. Identity & Real Status
 - **Repository**: `PaeoniaOS/devices` (declarative device manifest registry and authoritative bilingual active porting matrix).
-- **Project scope**: PaeoniaOS is **not a standalone OS**; this repo holds pure-text manifests and porting status for `10 SoCs / 14 devices` (`2` maintained: `xiaomi/dijun` Stage 3, `huawei/qingyun-l420x` Stage 1; `12` incubating including `xiaomi/dada` and `xiaomi/tschick`; `PaeoniaOS-Devices` holds `5 public + 51 active private` repos).
+- **Project scope**: PaeoniaOS is **not a standalone OS**; this repo holds pure-text manifests and porting status for `11 SoCs / 15 devices` (`2` maintained: `xiaomi/dijun` Stage 3, `huawei/qingyun-l420x` Stage 1; `13` incubating including `xiaomi/dada`, `xiaomi/chopin`, and `xiaomi/tschick`; `PaeoniaOS-Devices` holds `5 public + 55 active private` repos).
 - **Status**: Active production registry (`Apache-2.0`, zero proprietary blobs).
 
 ## 2. Directory Ownership & Key Symbols
 - `devices/<vendor>/<codename>/`: Registered device profiles (`device.yaml`, `capabilities.json`, `tier0-preload.txt`, `README.md`, `README.zh-CN.md`). Reference profile: `devices/xiaomi/dijun/`.
-- `PORTING-MATRIX.md` & `PORTING-MATRIX.zh-CN.md`: Bilingual roster covering all `10 SoCs / 14 confirmed devices` and `2+2` repository mappings.
+- `PORTING-MATRIX.md` & `PORTING-MATRIX.zh-CN.md`: Bilingual roster covering all `11 SoCs / 15 confirmed devices` and `2+2` repository mappings.
 - `scripts/validate_registry.py`: Zero-dep validator (`validate_device_record()`, `validate_all()`) enforcing required files, `zero_remote_blobs: true`, `zero_neverallow: true`, and `ohos-oss` vs `hmos-donor` rules.
 - `scripts/check_hygiene.py`: Local zero-blob, secret, path-sanitization, and DCO 1.1 gate.
 

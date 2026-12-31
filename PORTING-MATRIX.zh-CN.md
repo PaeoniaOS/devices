@@ -1,6 +1,6 @@
 [English](PORTING-MATRIX.md) | **简体中文**
 
-# PaeoniaOS 全员在研设备花名册（10 大芯片组 / 14 台确认机型）
+# PaeoniaOS 全员在研设备花名册（11 大芯片组 / 15 台确认机型）
 
 PaeoniaOS 将 HarmonyOS 与 OpenHarmony 移植到非原生硬件（并非独立操作系统）。每台设备均采用 `2+2` 仓库分层（`<芯片厂商>-<芯片>-{bsp,kernel}` + `<品牌>-<代号>-{overlay,firmware}`）。私有孵化仓与永久私有固件仓一律仅以行内代码标注（零外网 404 链接）。详见 [`TEAM-GOVERNANCE.zh-CN.md`][gov] 与 [`LEGAL.zh-CN.md`][legal]。
 
@@ -11,7 +11,7 @@ PaeoniaOS 将 HarmonyOS 与 OpenHarmony 移植到非原生硬件（并非独立�
 | 小米 15S Pro（`dijun`） | `XRING O1` | `Stage 3` | [xring-bsp][x-bsp]、[xring-kern][x-kern]、[清单][m-dijun] |
 | 华为擎云 L420x（`qingyun-l420x`） | `Kirin 9000C` | `Stage 1` | [charlotte-bsp][h-bsp]、[charlotte-kern][h-kern] |
 
-## 2. 社区与孵化设备（12 台）
+## 2. 社区与孵化设备（13 台）
 
 | 机型（代号） | 芯片平台 | 阶段 | 维护者 |
 | :--- | :--- | :--- | :--- |
@@ -25,6 +25,7 @@ PaeoniaOS 将 HarmonyOS 与 OpenHarmony 移植到非原生硬件（并非独立�
 | 小米平板 6S Pro（`sheng`） | `SM8550` | `私有孵化` | `@Mark8924` |
 | 华为 MatePad 11（`dby-w09`） | `SM8250` | `私有孵化` | `@UBC2008` |
 | 小米平板 5 Pro（`elish`） | `SM8250-AC` | `私有孵化` | `@Lw5959` |
+| 红米 Note 10 Pro 5G（`chopin`） | `MT6891` | `私有孵化` | `@Dream-s-Wang` |
 | Moto G54 5G（`cancunf`） | `MT6855` | `私有孵化` | `@Cookie222333` |
 | 小米电视大师 77（`tschick`） | `MT5895` | `Stage 0` | `@Hi-Jiajun` |
 
@@ -37,6 +38,7 @@ PaeoniaOS 将 HarmonyOS 与 OpenHarmony 移植到非原生硬件（并非独立�
 - **`apple/snowcastle`**（`phone`，Apple A9 `S8000`/`S8003`）：16K 页主线 Linux 已实机进入 OHOS 7.0 桌面并推进实验性 PowerVR 加速；私有 `apple-a9-{bsp,kernel}` 与 `apple-snowcastle-{overlay,firmware}`。
 - **`oppo/r11s`**（`phone`，SDM660）：主线 Linux 与 `edk2-msm` UEFI 就绪，正推进 Freedreno `FD5xx`；私有 `qualcomm-sdm660-{bsp,kernel}` 与 `oppo-r11s-{overlay,firmware}`。
 - **高通私有孵化机型**（`oneplus/opd2513`、`honor/aap-an00`、`xiaomi/dada`、`xiaomi/sheng`、`huawei/dby-w09`、`xiaomi/elish`）：私有 `qualcomm-{sm8850,sm8750,sm8550,sm8250}-{bsp,kernel}` 与 `<brand>-<codename>-{overlay,firmware}`，共享私有 `PaeoniaOS-Devices/qualcomm-common`。
+- **`xiaomi/chopin`**（`phone`，红米 Note 10 Pro 5G 国行版，MT6891 天玑 1100）：私有 `mediatek-mt6891-{bsp,kernel}` 与 `xiaomi-chopin-{overlay,firmware}`。
 - **`motorola/cancunf`**（`phone`，MT6855 天玑 7020）：私有 `mediatek-mt6855-{bsp,kernel}` 与 `motorola-cancunf-{overlay,firmware}`。
 - **`xiaomi/tschick`**（`tv`，小米电视大师 77 英寸 OLED / `L77M7-Z1`，MT5895 Mali-G52 Bifrost v7）：TV 形态 Stage 0 孵化，面向 Linux 6.18 LTS + 主线 `drm/panfrost` + Mesa PanVK / ANGLE-on-PanVK；私有 `mediatek-mt5895-{bsp,kernel}` 与 `xiaomi-tschick-{overlay,firmware}`。
 - **组织内互看权限**：`PaeoniaOS-Devices` 移植成员对全部私有孵化仓享有只读 `triage` 权限；外部开发者完全自主决定代码迁入节奏并保留原始 Git 署名。
