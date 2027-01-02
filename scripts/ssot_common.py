@@ -11,7 +11,7 @@ import re
 import tempfile
 from pathlib import Path
 from typing import Any, Callable
-from urllib.parse import urlsplit
+from urllib.parse import unquote, urlsplit
 
 MIDDLE_DOTS = ("\u00b7", "\u30fb")
 _REPO_SLUG_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]*/[A-Za-z0-9][A-Za-z0-9._-]*$")
@@ -19,12 +19,14 @@ _SOC_ID_RE = re.compile(r"^[a-z0-9][a-z0-9-]*$")
 _DEVICE_ID_RE = re.compile(r"^[a-z0-9-]+/[a-z0-9][a-z0-9._-]*$")
 _REF_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._/-]{0,127}$")
 _HOST_RE = re.compile(r"^[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?(?:\.[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?)+$")
+_CTRL_RE = re.compile(r"[\x00-\x1f\x7f]")
 _CTRL_OR_WS_RE = re.compile(r"[\s\x00-\x1f\x7f]")
 _ALLOWED_FORM_FACTORS = frozenset({"phone", "tablet", "laptop", "desktop", "sbc", "tv"})
 _ALLOWED_STATUS_TIERS = frozenset({"stage4", "stage3", "stage1-2", "incubating"})
 _ALLOWED_STAGE_CODES = frozenset({"stage-4", "stage-3", "stage-2", "stage-1-2", "stage-1", "stage-0", "incubating"})
 _ALLOWED_VISIBILITY = frozenset({"public", "private"})
-_FORBIDDEN_PRIVATE_SLUGS = ("paeonia-store", "paeonia-installer")
+_PRIVATE_REPO_SUFFIXES = ("-firmware", "-overlay", "-private", "-dev")
+_PRIVATE_REPO_NAMES = frozenset({"qualcomm-common"})
 
 
 class SSOTError(ValueError):
@@ -35,18 +37,29 @@ def contains_middle_dot(text: str) -> bool:
     return any(ch in text for ch in MIDDLE_DOTS)
 
 
-def ensure_safe_path(root: Path, candidate: Path, *, allow_root: bool = False) -> Path:
-    """Resolve candidate within root while rejecting '..' escapes and any symlink hop."""
+def _relative_to_root(root: Path, candidate: Path) -> tuple[Path, Path]:
+    if "\x00" in str(candidate):
+        raise SSOTError(f"NUL byte forbidden in path: {candidate!r}")
+    root_lex = Path(os.path.abspath(str(root)))
     root_abs = root.resolve(strict=False)
     if candidate.is_absolute():
-        raw_abs = Path(os.path.normpath(str(candidate)))
-    else:
-        raw_abs = Path(os.path.normpath(str(root_abs / candidate)))
-
+        raw_abs = Path(os.path.normpath(os.path.abspath(str(candidate))))
+        for base in (root_abs, root_lex):
+            try:
+                return root_abs, raw_abs.relative_to(base)
+            except ValueError:
+                continue
+        raise SSOTError(f"Path escapes workspace root: {candidate}")
+    raw_abs = Path(os.path.normpath(str(root_abs / candidate)))
     try:
-        rel = raw_abs.relative_to(root_abs)
+        return root_abs, raw_abs.relative_to(root_abs)
     except ValueError as exc:
         raise SSOTError(f"Path escapes workspace root: {candidate}") from exc
+
+
+def ensure_safe_path(root: Path, candidate: Path, *, allow_root: bool = False) -> Path:
+    """Resolve candidate within root while rejecting '..' escapes and any symlink hop."""
+    root_abs, rel = _relative_to_root(root, candidate)
 
     if rel == Path("."):
         if not allow_root:
@@ -69,14 +82,15 @@ def ensure_safe_path(root: Path, candidate: Path, *, allow_root: bool = False) -
     return cur
 
 
-def reject_symlink_path(path: Path) -> Path:
-    """Reject symlink target or symlink ancestor when root is not bounded."""
+def reject_symlink_path(path: Path, *, root: Path | None = None) -> Path:
+    """Reject symlink target (or all in-root symlink segments when root is bounded)."""
+    if "\x00" in str(path):
+        raise SSOTError(f"NUL byte forbidden in path: {path!r}")
+    if root is not None:
+        return ensure_safe_path(root, path)
     raw = Path(os.path.abspath(str(path)))
-    cur = Path(raw.anchor)
-    for part in raw.parts[1:]:
-        cur = cur / part
-        if cur.is_symlink():
-            raise SSOTError(f"Symlink rejected in path: {cur}")
+    if raw.is_symlink():
+        raise SSOTError(f"Symlink target rejected in path: {raw}")
     return raw
 
 
@@ -131,6 +145,23 @@ def atomic_write_text(
             tmp_path.unlink()
 
 
+def _is_private_repo_segment(segment: str) -> bool:
+    clean = segment.strip().lower()
+    while clean.endswith(".git"):
+        clean = clean[:-4]
+    if not clean:
+        return False
+    return clean in _PRIVATE_REPO_NAMES or clean.endswith(_PRIVATE_REPO_SUFFIXES)
+
+
+def _url_references_private_repo(parsed_path: str) -> bool:
+    norm_path = parsed_path.lower().rstrip("/")
+    if norm_path.endswith(".git"):
+        norm_path = norm_path[:-4]
+    segments = [seg for seg in norm_path.split("/") if seg]
+    return any(_is_private_repo_segment(seg) for seg in segments)
+
+
 def validate_external_upstream(obj: Any, context: str) -> list[str]:
     """Validate optional federated external_upstream object."""
     errors: list[str] = []
@@ -143,34 +174,63 @@ def validate_external_upstream(obj: Any, context: str) -> list[str]:
 
     for key in ("org", "repo"):
         val = obj.get(key)
-        if not isinstance(val, str) or not val.strip() or _CTRL_OR_WS_RE.search(val):
-            errors.append(f"{context}.external_upstream.{key} must be a non-empty token")
-        elif any(priv in val.lower() for priv in _FORBIDDEN_PRIVATE_SLUGS):
-            errors.append(f"{context}.external_upstream.{key} references forbidden private repository")
+        if (
+            not isinstance(val, str)
+            or not val.strip()
+            or _CTRL_OR_WS_RE.search(val)
+            or contains_middle_dot(val)
+            or "/" in val
+            or "\\" in val
+            or ".." in val
+        ):
+            errors.append(f"{context}.external_upstream.{key} must be a clean non-empty token")
+        elif key == "repo" and _is_private_repo_segment(val):
+            errors.append(f"{context}.external_upstream.{key} references private/firmware repository")
 
     url = obj.get("url")
-    if not isinstance(url, str) or _CTRL_OR_WS_RE.search(url):
+    if (
+        not isinstance(url, str)
+        or not url
+        or _CTRL_OR_WS_RE.search(url)
+        or contains_middle_dot(url)
+        or "\\" in url
+        or "?" in url
+        or "#" in url
+    ):
         errors.append(f"{context}.external_upstream.url must be a clean https:// URL string")
     else:
         parsed = urlsplit(url)
+        decoded_path = unquote(parsed.path)
         if parsed.scheme != "https" or not parsed.hostname or not _HOST_RE.match(parsed.hostname):
             errors.append(f"{context}.external_upstream.url must use https:// with a valid host")
         if parsed.username or parsed.password or parsed.query or parsed.fragment:
             errors.append(f"{context}.external_upstream.url must not embed credentials, query, or fragment")
-        if not parsed.path or parsed.path == "/" or ".." in parsed.path.split("/"):
+        if (
+            not decoded_path
+            or decoded_path.rstrip("/") == ""
+            or ".." in parsed.path.split("/")
+            or ".." in decoded_path.split("/")
+        ):
             errors.append(f"{context}.external_upstream.url path is invalid")
-        low_url = url.lower()
-        if any(priv in low_url for priv in _FORBIDDEN_PRIVATE_SLUGS) or low_url.endswith("-firmware"):
+        if _url_references_private_repo(decoded_path):
             errors.append(f"{context}.external_upstream.url must not reference private/firmware repos")
 
     if "ref" in obj:
         ref = obj["ref"]
-        if not isinstance(ref, str) or not _REF_RE.match(ref) or ".." in ref or "//" in ref or ref.endswith("/"):
+        if (
+            not isinstance(ref, str)
+            or not _REF_RE.match(ref)
+            or contains_middle_dot(ref)
+            or ".." in ref
+            or "//" in ref
+            or "@{" in ref
+            or ref.endswith(("/", ".", ".lock"))
+        ):
             errors.append(f"{context}.external_upstream.ref is invalid: {ref!r}")
     if "notes" in obj:
         notes = obj["notes"]
-        if not isinstance(notes, str) or contains_middle_dot(notes):
-            errors.append(f"{context}.external_upstream.notes must be a clean string without middle dots")
+        if not isinstance(notes, str) or _CTRL_RE.search(notes) or contains_middle_dot(notes):
+            errors.append(f"{context}.external_upstream.notes must be a clean string without control chars or middle dots")
     return errors
 
 
