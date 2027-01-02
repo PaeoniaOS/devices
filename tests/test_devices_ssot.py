@@ -148,19 +148,31 @@ class TestDevicesSSOT(unittest.TestCase):
         bad_fw["devices"][0]["firmware_visibility"] = "public"
         self.assertTrue(any("permanent-private" in e for e in ssot_common.validate_catalog_data(bad_fw)))
 
-        # Invalid external_upstream URLs / refs / private leaks
+        # Invalid external_upstream URLs / refs / private leaks (including .git and trailing-slash bypasses)
         bad_upstreams = [
             {"org": "ext", "repo": "r", "url": "http://github.com/ext/r"},
             {"org": "ext", "repo": "r", "url": "https://user:pass@github.com/ext/r"},
             {"org": "ext", "repo": "r", "url": "https://github.com/ext/r", "ref": "-badref"},
             {"org": "ext", "repo": "r", "url": "https://github.com/ext/r", "ref": "main..dev"},
-            {"org": "PaeoniaOS", "repo": "paeonia-store", "url": "https://github.com/PaeoniaOS/paeonia-store"},
+            {"org": "ext", "repo": "r", "url": "https://github.com/ExampleOrg/demo-firmware.git/"},
+            {"org": "ext", "repo": "r", "url": "https://github.com/ExampleOrg/demo-overlay.git"},
+            {"org": "ext", "repo": "r", "url": "https://github.com/ExampleOrg/demo-private/"},
+            {"org": "ext", "repo": "r", "url": "https://github.com/ExampleOrg/demo-dev.git/"},
+            {"org": "ext", "repo": "r", "url": "https://github.com/ExampleOrg/qualcomm-common.git/"},
+            {"org": "ext", "repo": "r", "url": "https://github.com/ExampleOrg/demo%2dfirmware/"},
+            {"org": "ext", "repo": "demo-firmware", "url": "https://github.com/ext/public-repo"},
+            {"org": "ext", "repo": "r", "url": "https://github.com/ext/r", "notes": "bad\x07ctrl"},
+            "not-an-object",
         ]
         for bad_ext in bad_upstreams:
             cat = _minimal_catalog()
             cat["devices"][0]["external_upstream"] = bad_ext
             errs = ssot_common.validate_catalog_data(cat)
-            self.assertTrue(errs, f"Expected failure for {bad_ext!r}")
+            self.assertTrue(errs, f"Expected failure for device external_upstream {bad_ext!r}")
+            cat_soc = _minimal_catalog()
+            cat_soc["socs"][0]["external_upstream"] = bad_ext
+            errs_soc = ssot_common.validate_catalog_data(cat_soc)
+            self.assertTrue(errs_soc, f"Expected failure for soc external_upstream {bad_ext!r}")
 
         # Forbidden middle dot
         bad_dot = _minimal_catalog()
@@ -191,13 +203,23 @@ class TestDevicesSSOT(unittest.TestCase):
             with self.assertRaises(ssot_common.SSOTError):
                 ssot_common.atomic_write_text(link_file, "hello", root=root)
 
-            # Symlink parent directory rejected
+            # Symlink parent directory rejected when bounded by root
             outside_dir = Path(tmpdir) / "outside_dir"
             outside_dir.mkdir()
+            (outside_dir / "ext.json").write_text('{"schema_version": 1}', encoding="utf-8")
             link_dir = root / "link_dir"
             os.symlink(outside_dir, link_dir)
             with self.assertRaises(ssot_common.SSOTError):
                 ssot_common.atomic_write_text(link_dir / "out.md", "hello", root=root)
+            with self.assertRaises(ssot_common.SSOTError):
+                ssot_common.reject_symlink_path(link_dir / "ext.json", root=root)
+
+            # Unbounded external path allows symlinked ancestor (e.g. /var -> /private/var) if target is regular,
+            # while still rejecting a symlink target itself
+            loaded = ssot_common.read_json_safe(link_dir / "ext.json", root=None)
+            self.assertEqual(loaded["schema_version"], 1)
+            with self.assertRaises(ssot_common.SSOTError):
+                ssot_common.read_json_safe(link_file, root=None)
 
     def test_atomic_write_failure_rollback_preserves_original(self) -> None:
         with tempfile.TemporaryDirectory() as tmpdir:
