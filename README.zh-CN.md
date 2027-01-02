@@ -51,10 +51,10 @@
 ```bash
 PYTHONDONTWRITEBYTECODE=1 python3 -O -B scripts/validate_registry.py --check-matrix
 PYTHONDONTWRITEBYTECODE=1 python3 -O -B -m unittest discover -s tests -v
-python3 scripts/check_hygiene.py
+PYTHONDONTWRITEBYTECODE=1 python3 -O -B ../.github/scripts/hygiene_gate.py --root . --profile default
 ```
 
-> **CI 校验边界**：公开 CI 运行组织卫生/DCO 1.1、`scripts/check_hygiene.py`、`scripts/validate_registry.py --check-matrix` 与 `tests/test_devices_ssot.py`；**不**执行外部 JSON-Schema 校验（由 `PaeoniaOS/builder` 负责）、私有仓访问或实机测试。
+> **CI 校验边界**：公开 CI 运行组织统一卫生/DCO 1.1 门禁（`PaeoniaOS/.github`）、`scripts/validate_registry.py --check-matrix` 与 `tests/test_devices_ssot.py`；**不**执行外部 JSON-Schema 校验（由 `PaeoniaOS/builder` 负责）、私有仓访问或实机测试。
 
 ## 参考资料与致谢
 

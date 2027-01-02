@@ -51,10 +51,10 @@ Each registered target lives in `devices/<vendor>/<codename>/`:
 ```bash
 PYTHONDONTWRITEBYTECODE=1 python3 -O -B scripts/validate_registry.py --check-matrix
 PYTHONDONTWRITEBYTECODE=1 python3 -O -B -m unittest discover -s tests -v
-python3 scripts/check_hygiene.py
+PYTHONDONTWRITEBYTECODE=1 python3 -O -B ../.github/scripts/hygiene_gate.py --root . --profile default
 ```
 
-> **CI Scope**: Public CI runs org hygiene/DCO 1.1, `scripts/check_hygiene.py`, `scripts/validate_registry.py --check-matrix`, and `tests/test_devices_ssot.py`. It does **not** run external JSON-Schema checks (use `PaeoniaOS/builder`), verify private repos, or test hardware.
+> **CI Scope**: Public CI runs the unified org hygiene/DCO 1.1 gate (`PaeoniaOS/.github`), `scripts/validate_registry.py --check-matrix`, and `tests/test_devices_ssot.py`. It does **not** run external JSON-Schema checks (use `PaeoniaOS/builder`), verify private repos, or test hardware.
 
 ## References & Credits
 
