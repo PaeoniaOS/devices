@@ -33,7 +33,7 @@
 | Xiaomi 15S Pro (`dijun`) | `xiaomi-xring-o1` | `Stage 3` | [`dijun/`][m-dijun], [xring-o1][x-bsp] |
 
 > [!TIP]
-> See [`PORTING-MATRIX.md`](PORTING-MATRIX.md) ([简体中文](PORTING-MATRIX.zh-CN.md)) for all **11 chipsets / 15 confirmed devices** (including `huawei/qingyun-l420x` Stage 1, `xiaomi/dada` on `SM8750`, `xiaomi/chopin` on `MT6891`, and `xiaomi/tschick` on `MT5895`).
+> See [`catalog/devices.json`](catalog/devices.json) (authoritative SSOT) and the generated [`PORTING-MATRIX.md`](PORTING-MATRIX.md) ([简体中文](PORTING-MATRIX.zh-CN.md)) for the complete multi-SoC and device roster.
 
 ## Directory Layout
 
@@ -49,11 +49,12 @@ Each registered target lives in `devices/<vendor>/<codename>/`:
 ## Local Validation
 
 ```bash
-python3 scripts/validate_registry.py
+PYTHONDONTWRITEBYTECODE=1 python3 -O -B scripts/validate_registry.py --check-matrix
+PYTHONDONTWRITEBYTECODE=1 python3 -O -B -m unittest discover -s tests -v
 python3 scripts/check_hygiene.py
 ```
 
-> **CI Scope**: Public CI runs org hygiene/DCO 1.1, `scripts/check_hygiene.py`, and `scripts/validate_registry.py`. It does **not** run external JSON-Schema checks (use `PaeoniaOS/builder`), verify private repos, or test hardware.
+> **CI Scope**: Public CI runs org hygiene/DCO 1.1, `scripts/check_hygiene.py`, `scripts/validate_registry.py --check-matrix`, and `tests/test_devices_ssot.py`. It does **not** run external JSON-Schema checks (use `PaeoniaOS/builder`), verify private repos, or test hardware.
 
 ## References & Credits
 

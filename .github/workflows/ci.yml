@@ -23,5 +23,7 @@ jobs:
           fetch-depth: 0
       - name: Run Local Hygiene Check
         run: python3 scripts/check_hygiene.py
-      - name: Validate All Registered Device Manifests (devices/<vendor>/<codename>/)
-        run: python3 scripts/validate_registry.py
+      - name: Validate Catalog, Registered Manifests, and Porting Matrix Drift
+        run: PYTHONDONTWRITEBYTECODE=1 python3 -O -B scripts/validate_registry.py --check-matrix
+      - name: Run SSOT Unit Tests
+        run: PYTHONDONTWRITEBYTECODE=1 python3 -O -B -m unittest discover -s tests -v

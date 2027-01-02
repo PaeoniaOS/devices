@@ -1,0 +1,249 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/PaeoniaOS/devices/main/catalog/devices.schema.json",
+  "title": "PaeoniaOS Authoritative Device Catalog Schema",
+  "description": "Single-source-of-truth contract for PaeoniaOS silicon platforms, confirmed devices, candidates, shared reuse pools, and public ecosystem metadata.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "ecosystem",
+    "socs",
+    "devices",
+    "candidates",
+    "shared_pools"
+  ],
+  "$defs": {
+    "repo_slug": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*/[A-Za-z0-9][A-Za-z0-9._-]*$"
+    },
+    "visibility": {
+      "type": "string",
+      "enum": ["public", "private"]
+    },
+    "firmware_visibility": {
+      "type": "string",
+      "const": "permanent-private"
+    },
+    "external_upstream": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["org", "repo", "url"],
+      "properties": {
+        "org": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "repo": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "url": {
+          "type": "string",
+          "pattern": "^https://[A-Za-z0-9.-]+/[A-Za-z0-9._/-]+$"
+        },
+        "ref": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._/-]{0,127}$"
+        },
+        "notes": { "type": "string" }
+      }
+    },
+    "public_repo_entry": {
+      "type": "object",
+      "required": ["org", "name", "license", "license_type", "description", "description_zh"],
+      "properties": {
+        "org": { "type": "string", "enum": ["PaeoniaOS", "PaeoniaOS-Devices"] },
+        "name": { "type": "string", "minLength": 1 },
+        "soc_id": { "type": "string" },
+        "license": { "type": "string", "minLength": 1 },
+        "license_type": { "type": "string", "enum": ["apache", "mit", "gpl", "cc", "multi"] },
+        "visibility": { "type": "string", "const": "public" },
+        "status": { "type": "string" },
+        "workspace_path": { "type": "string" },
+        "manifest_groups": { "type": "string" },
+        "description": { "type": "string", "minLength": 1 },
+        "description_zh": { "type": "string", "minLength": 1 }
+      }
+    }
+  },
+  "properties": {
+    "schema_version": { "type": "integer", "const": 1 },
+    "ecosystem": {
+      "type": "object",
+      "required": ["organizations", "core_repos", "device_org_meta", "silicon_public_repos"],
+      "properties": {
+        "project_tagline": { "type": "string" },
+        "project_tagline_zh": { "type": "string" },
+        "organizations": {
+          "type": "object",
+          "required": ["core", "devices"],
+          "properties": {
+            "core": { "type": "string", "const": "PaeoniaOS" },
+            "devices": { "type": "string", "const": "PaeoniaOS-Devices" }
+          }
+        },
+        "personal_companion_repos_count": { "type": "integer", "minimum": 0 },
+        "core_repos": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/public_repo_entry" }
+        },
+        "device_org_meta": { "$ref": "#/$defs/public_repo_entry" },
+        "silicon_public_repos": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/public_repo_entry" }
+        }
+      }
+    },
+    "socs": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "vendor",
+          "label",
+          "name",
+          "name_zh",
+          "family",
+          "ws_family",
+          "ohos_soc_name",
+          "team",
+          "bsp_repo",
+          "bsp_visibility",
+          "kernel_repo",
+          "kernel_visibility"
+        ],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$" },
+          "vendor": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$" },
+          "label": { "type": "string", "minLength": 1 },
+          "name": { "type": "string", "minLength": 1 },
+          "name_zh": { "type": "string", "minLength": 1 },
+          "family": { "type": "string", "minLength": 1 },
+          "ws_family": { "type": "string", "minLength": 1 },
+          "ohos_soc_name": { "type": "string", "pattern": "^[a-z0-9][a-z0-9._-]*$" },
+          "team": { "type": "string", "pattern": "^PaeoniaOS-Devices/team-[a-z0-9-]+$" },
+          "bsp_repo": { "$ref": "#/$defs/repo_slug" },
+          "bsp_visibility": { "$ref": "#/$defs/visibility" },
+          "kernel_repo": { "$ref": "#/$defs/repo_slug" },
+          "kernel_visibility": { "$ref": "#/$defs/visibility" },
+          "common_repo": { "$ref": "#/$defs/repo_slug" },
+          "external_upstream": { "$ref": "#/$defs/external_upstream" }
+        }
+      }
+    },
+    "devices": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "vendor",
+          "codename",
+          "model",
+          "model_zh",
+          "form_factor",
+          "soc",
+          "soc_label",
+          "status_tier",
+          "maintained",
+          "stage_code",
+          "stage",
+          "stage_zh",
+          "stage_short",
+          "stage_short_zh",
+          "team",
+          "maintainers",
+          "bsp_repo",
+          "bsp_visibility",
+          "kernel_repo",
+          "kernel_visibility",
+          "overlay_repo",
+          "overlay_visibility",
+          "firmware_repo",
+          "firmware_visibility",
+          "notes",
+          "notes_zh"
+        ],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z0-9-]+/[a-z0-9][a-z0-9._-]*$" },
+          "vendor": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+          "codename": { "type": "string", "pattern": "^[a-z0-9][a-z0-9._-]*$" },
+          "model": { "type": "string", "minLength": 1 },
+          "model_zh": { "type": "string", "minLength": 1 },
+          "form_factor": { "type": "string", "enum": ["phone", "tablet", "laptop", "desktop", "sbc", "tv"] },
+          "soc": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$" },
+          "soc_label": { "type": "string", "minLength": 1 },
+          "status_tier": { "type": "string", "enum": ["stage4", "stage3", "stage1-2", "incubating"] },
+          "maintained": { "type": "boolean" },
+          "stage_code": { "type": "string", "enum": ["stage-4", "stage-3", "stage-2", "stage-1-2", "stage-1", "stage-0", "incubating"] },
+          "stage": { "type": "string", "minLength": 1 },
+          "stage_zh": { "type": "string", "minLength": 1 },
+          "stage_short": { "type": "string", "minLength": 1 },
+          "stage_short_zh": { "type": "string", "minLength": 1 },
+          "team": { "type": "string", "pattern": "^PaeoniaOS-Devices/team-[a-z0-9-]+$" },
+          "maintainers": {
+            "type": "array",
+            "minItems": 1,
+            "items": { "type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9-]{0,38}$" }
+          },
+          "bsp_repo": { "$ref": "#/$defs/repo_slug" },
+          "bsp_visibility": { "$ref": "#/$defs/visibility" },
+          "kernel_repo": { "$ref": "#/$defs/repo_slug" },
+          "kernel_visibility": { "$ref": "#/$defs/visibility" },
+          "overlay_repo": { "$ref": "#/$defs/repo_slug" },
+          "overlay_visibility": { "$ref": "#/$defs/visibility" },
+          "firmware_repo": { "$ref": "#/$defs/repo_slug" },
+          "firmware_visibility": { "$ref": "#/$defs/firmware_visibility" },
+          "common_repo": { "$ref": "#/$defs/repo_slug" },
+          "manifest_path": { "type": "string", "pattern": "^devices/[a-z0-9-]+/[a-z0-9._-]+/$" },
+          "doc_slug": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$" },
+          "flagship": { "type": "boolean" },
+          "highlight": { "type": "string", "minLength": 1 },
+          "highlight_zh": { "type": "string", "minLength": 1 },
+          "notes": { "type": "string", "minLength": 1 },
+          "notes_zh": { "type": "string", "minLength": 1 },
+          "external_upstream": { "$ref": "#/$defs/external_upstream" }
+        }
+      }
+    },
+    "candidates": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["codename", "model", "model_zh", "soc_label", "status", "status_zh"],
+        "properties": {
+          "codename": { "type": "string", "pattern": "^[a-z0-9][a-z0-9._-]*$" },
+          "model": { "type": "string", "minLength": 1 },
+          "model_zh": { "type": "string", "minLength": 1 },
+          "soc_label": { "type": "string", "minLength": 1 },
+          "maintainers": { "type": "array", "items": { "type": "string" } },
+          "status": { "type": "string", "minLength": 1 },
+          "status_zh": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "shared_pools": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "repo", "visibility", "license", "status", "status_zh", "scope", "scope_zh"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$" },
+          "repo": { "$ref": "#/$defs/repo_slug" },
+          "visibility": { "$ref": "#/$defs/visibility" },
+          "license": { "type": "string", "minLength": 1 },
+          "status": { "type": "string", "minLength": 1 },
+          "status_zh": { "type": "string", "minLength": 1 },
+          "scope": { "type": "string", "minLength": 1 },
+          "scope_zh": { "type": "string", "minLength": 1 },
+          "workspace_path": { "type": "string" },
+          "manifest_groups": { "type": "string" }
+        }
+      }
+    }
+  }
+}

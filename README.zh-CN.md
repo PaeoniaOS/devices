@@ -33,7 +33,7 @@
 | 小米 15S Pro（`dijun`） | `xiaomi-xring-o1` | `Stage 3` | [`dijun/`][m-dijun]、[xring-o1][x-bsp] |
 
 > [!TIP]
-> 查看覆盖 **11 大芯片组 / 15 台确认机型**（含 `huawei/qingyun-l420x` Stage 1、`xiaomi/dada` `SM8750`、`xiaomi/chopin` `MT6891` 与 `xiaomi/tschick` `MT5895`）的完整花名册：[`PORTING-MATRIX.zh-CN.md`](PORTING-MATRIX.zh-CN.md)（[English](PORTING-MATRIX.md)）。
+> 完整芯片平台与机型花名册以 [`catalog/devices.json`](catalog/devices.json) 为唯一权威数据源，并确定性派生 [`PORTING-MATRIX.zh-CN.md`](PORTING-MATRIX.zh-CN.md)（[English](PORTING-MATRIX.md)）。
 
 ## 目录结构
 
@@ -49,11 +49,12 @@
 ## 本地校验
 
 ```bash
-python3 scripts/validate_registry.py
+PYTHONDONTWRITEBYTECODE=1 python3 -O -B scripts/validate_registry.py --check-matrix
+PYTHONDONTWRITEBYTECODE=1 python3 -O -B -m unittest discover -s tests -v
 python3 scripts/check_hygiene.py
 ```
 
-> **CI 校验边界**：公开 CI 运行组织卫生/DCO 1.1、`scripts/check_hygiene.py` 与 `scripts/validate_registry.py`；**不**执行外部 JSON-Schema 校验（由 `PaeoniaOS/builder` 负责）、私有仓访问或实机测试。
+> **CI 校验边界**：公开 CI 运行组织卫生/DCO 1.1、`scripts/check_hygiene.py`、`scripts/validate_registry.py --check-matrix` 与 `tests/test_devices_ssot.py`；**不**执行外部 JSON-Schema 校验（由 `PaeoniaOS/builder` 负责）、私有仓访问或实机测试。
 
 ## 参考资料与致谢
 

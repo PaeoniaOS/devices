@@ -2,19 +2,21 @@
 
 ## 1. Identity & Real Status
 - **Repository**: `PaeoniaOS/devices` (declarative device manifest registry and authoritative bilingual active porting matrix).
-- **Project scope**: PaeoniaOS is **not a standalone OS**; this repo holds pure-text manifests and porting status for `11 SoCs / 15 devices` (`2` maintained: `xiaomi/dijun` Stage 3, `huawei/qingyun-l420x` Stage 1; `13` incubating including `xiaomi/dada`, `xiaomi/chopin`, and `xiaomi/tschick`; `PaeoniaOS-Devices` holds `5 public + 55 active private` repos).
+- **Project scope**: PaeoniaOS is **not a standalone OS**; this repo holds the authoritative device catalog (`catalog/devices.json`), declarative pure-text manifests under `devices/<vendor>/<codename>/`, and generated bilingual porting matrices (`PORTING-MATRIX*.md`). Live chipset and device counts are always derived from `catalog/devices.json`.
 - **Status**: Active production registry (`Apache-2.0`, zero proprietary blobs).
 
 ## 2. Directory Ownership & Key Symbols
+- `catalog/devices.json` & `catalog/devices.schema.json`: Single source of truth for silicon platforms, confirmed devices (with optional federated `external_upstream`), candidates, shared reuse pools, and public ecosystem metadata.
 - `devices/<vendor>/<codename>/`: Registered device profiles (`device.yaml`, `capabilities.json`, `tier0-preload.txt`, `README.md`, `README.zh-CN.md`). Reference profile: `devices/xiaomi/dijun/`.
-- `PORTING-MATRIX.md` & `PORTING-MATRIX.zh-CN.md`: Bilingual roster covering all `11 SoCs / 15 confirmed devices` and `2+2` repository mappings.
-- `scripts/validate_registry.py`: Zero-dep validator (`validate_device_record()`, `validate_all()`) enforcing required files, `zero_remote_blobs: true`, `zero_neverallow: true`, and `ohos-oss` vs `hmos-donor` rules.
+- `PORTING-MATRIX.md` & `PORTING-MATRIX.zh-CN.md`: Generated bilingual roster rendered deterministically from `catalog/devices.json` via `scripts/render_porting_matrix.py`.
+- `scripts/ssot_common.py`, `scripts/render_porting_matrix.py`, `scripts/validate_registry.py`: PEP 420 flat modules (zero `__init__.py`, zero bare `assert`, zero `sys.path` mutation) enforcing path/symlink safety, atomic writes, catalog/registry invariants, and matrix drift checks.
 - `scripts/check_hygiene.py`: Local zero-blob, secret, path-sanitization, and DCO 1.1 gate.
 
 ## 3. Clean-Container Verified Commands & CI Boundary
-- `python3 scripts/validate_registry.py`: Validates every `devices/<vendor>/<codename>/` record (`PAEONIA_DEVICES_REGISTRY_PASS`).
+- `PYTHONDONTWRITEBYTECODE=1 python3 -O -B scripts/validate_registry.py --check-matrix`: Validates `catalog/devices.json`, every `devices/<vendor>/<codename>/` record, and zero drift in `PORTING-MATRIX*.md`.
+- `PYTHONDONTWRITEBYTECODE=1 python3 -O -B -m unittest discover -s tests -v`: Runs SSOT unit tests (`tests/test_devices_ssot.py`).
 - `python3 scripts/check_hygiene.py`: Runs local hygiene and DCO 1.1 checks (`PAEONIA_HYGIENE_GATE=PASS`).
-- **CI verifies**: Reusable org hygiene & DCO 1.1 gate, local `check_hygiene.py`, and `validate_registry.py` structural/invariant validation.
+- **CI verifies**: Reusable org hygiene & DCO 1.1 gate, local `check_hygiene.py`, `validate_registry.py --check-matrix`, and `tests/test_devices_ssot.py`.
 - **CI does NOT verify**: On-device hardware capabilities, kernel/BSP builds, `device.schema.json` external JSON-Schema validation (run via `PaeoniaOS/builder`), or private repo access.
 
 ## 4. Hard Invariants
